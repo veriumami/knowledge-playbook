@@ -8,7 +8,7 @@ rule the system applies to PDFs vs markdowns.
 
 | Copy in this repo | Original location | What it is |
 |---|---|---|
-| `research-project-CLAUDE.md` | `Knowledge/Research Project/CLAUDE.md` | The ground-truth rules: source hierarchy, never-infer, citation-audit and pipeline-audit prompt templates, no agents (the original rule, superseded in the kit by create, verify, fix), script-first |
+| `research-project-CLAUDE.md` | `Knowledge/Research Project/CLAUDE.md` (snapshot from before 2026-11-29, kept as the historical record; the original's ban line was replaced with the rails that day) | The ground-truth rules: source hierarchy, never-infer, citation-audit and pipeline-audit prompt templates, no agents (the original rule, superseded in the kit by create, verify, fix), script-first |
 | `literature-verification-protocol.md` | `Knowledge/Research Project/literature/Building Literature Reviews.md` | Literature Verification Protocol v2.5: the page-by-page, every-table-in-full method |
 | `sample-literature-note-allcott-2019.md` | `Knowledge/Research Project/literature/2_allcott_2019_food_deserts.md` | A finished literature markdown: page-cited findings, no inference |
 | `sample-math-reference-nested-logit.md` | `Knowledge/Research Project/literature/Math paper markdowns/REF_nested_logit_welfare_theory__SmallRosen1981_Train2009.md` | A math reference markdown: every equation with source, equation number, page; notation concordance |
@@ -29,6 +29,11 @@ rule the system applies to PDFs vs markdowns.
 | `anki-bridge-SPEC-excerpt.md` | `Knowledge/Chinese/anki-bridge/SPEC.md` (lines 1–60) | **Excerpt.** The markdown-as-message-bus design |
 | `tinytreads-pulse-excerpt.md` | `Knowledge/repos/tinytreads/pulse.md` (lines 1–45) | **Excerpt.** A real session snapshot with empirical validation notes |
 | `staacked-pulse-excerpt.md` | `Knowledge/repos/staacked/pulse.md` (lines 1–35) | **Excerpt.** The storefront logbook with the v1.6 design trail |
+| `verifier-agent.md` | `~/.claude/agents/verifier.md` | The read-only verifier agent definition |
+| `source-reader-agent.md` | `~/.claude/agents/source-reader.md` | The creator agent for one source segment |
+| `verify-textbook-SKILL.md` | `~/.claude/skills/verify-textbook/SKILL.md` | The textbook verification profile and the new-source recipe |
+| `extract.py` | `Knowledge/_meta/tools/extract.py` | Machine extraction with a per-page sanity check |
+| `create-verify-fix-workflow.js` | `Knowledge/.claude/workflows/create-verify-fix.js` | The saved create, verify, apply, re-verify workflow |
 
 Privacy note: personal workspaces (job applications, third-party documents)
 are deliberately **not** copied here.

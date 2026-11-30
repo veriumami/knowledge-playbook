@@ -73,6 +73,30 @@ future sessions see the precedent. Reference cases compound.
 
 ---
 
+## Long or rambling requests: intake first
+
+I often send one long message with many asks. Do not start on the first three and drop the rest.
+
+- If a message holds **four or more separate asks**, or any ask is unclear, reply first with a
+  numbered list: every ask restated in one line, where each will run (main window, or which
+  agent), and a question beside any you are unsure of. Nothing starts until I confirm or correct it.
+- The confirmed list becomes the task list. Agent briefs are written from the list, not from my
+  original wording.
+- A short, clear message skips this and runs straight away.
+- At the end, account for every numbered item: done, not done, or deferred, with the reason.
+
+---
+
+## Agents: when and how
+
+- Main window for work that needs the conversation (decisions, teaching, a few files). Agents for
+  reading (more than about three files or 50 pages), repeated items, and independent checks.
+- One item per agent, one level deep. Evidence travels as file paths and page IDs, not summaries.
+- Cited or numeric work: `source-reader` creates, `verifier` (never the creator, read-only)
+  checks, the main thread applies the exact replacements and spot-checks the source.
+
+---
+
 ## Tool-use defaults
 
 - Prefer the **dedicated tool** over Bash for the action it covers

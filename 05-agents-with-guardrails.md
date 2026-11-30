@@ -117,6 +117,83 @@ prove the surrounding system accepts the change"
 ([sources/global-claude-rules.md](sources/global-claude-rules.md)). It
 shipped as "preliminary" until consecutive production runs confirmed it.
 
+## Verifiers: one discipline, several profiles
+
+Added 2026-11-29. A verifier is defined once as a custom agent
+([sources/verifier-agent.md](sources/verifier-agent.md)). Its tool list
+is read, search and nothing else, so it cannot edit the item it checks.
+That is enforced by the tool grant, not requested in the prompt. It
+returns one row per claim with a status, the source page, and exact
+replacement text for anything wrong. The creator is a second agent
+([sources/source-reader-agent.md](sources/source-reader-agent.md)).
+
+What "verified" means differs by domain, so the domain lives in a
+separate profile that the verifier loads on demand:
+
+| Level | What it is | When |
+|---|---|---|
+| Generic verifier | The discipline: never the creator, read-only, default NOT VERIFIED, one claim at a time | Always |
+| Domain profile | The domain's checks. The textbook profile exists ([sources/verify-textbook-SKILL.md](sources/verify-textbook-SKILL.md)): source IDs resolve, notation matches, one move per derivation line, numbers go to a script | Per domain |
+| Named source verifier | A small agent file that preloads a profile and names one folder | A source used for weeks |
+
+A verifier does not remember a book. It knows a folder through two
+files kept in that folder: an index (what is on which page) and a
+known-issues list (source typos and traps). Profiles for legal briefs
+and for investing are described here as a design, not as practice: they
+are **NOT VERIFIED** in use, because neither has been built or run.
+
+The efficient shape of the sequence, with the verifier read-only:
+create, verify (returning exact replacements), apply the replacements
+mechanically, script check, main-thread spot-check. That is two agent
+runs per item. A saved workflow encodes the order so the verify step
+cannot be skipped
+([sources/create-verify-fix-workflow.js](sources/create-verify-fix-workflow.js)).
+Status: written 2026-11-29; **NOT VERIFIED** as reliable until it has
+agreed with a manual check on at least three items.
+
+### Recipe: a verifier for a new source
+
+1. Extract the source by machine, one file per page.
+2. Index it: one agent per chapter, recording only where things are.
+3. Start an empty known-issues file. Add every source error found.
+4. Pick or write the domain profile.
+5. Optional: a named agent file for a source used for weeks. Archive it
+   when the course or matter ends.
+6. Run it on three finished items and compare with a manual check
+   before trusting it.
+
+### A thousand-page source without a thousand verifier runs
+
+Reading every page with a model and then checking every page with
+another model is the most expensive route, and the model is doing
+transcription, which is where it invents. The cheaper ladder:
+
+1. **Extract by script, not by model.** The script picks the tool by
+   format and tests each page's text; a page that fails is listed for
+   the next rung instead of being trusted
+   ([sources/extract.py](sources/extract.py)). On a scanned homework
+   file it flagged 5 of 5 pages; on a text-layer lecture deck, 0 of 12
+   (run 2026-11-29, operator's machine).
+2. **Index by agent**, one chapter each: locations only.
+3. **Deep notes only for what will be used**, one segment per agent.
+4. **Script check first**: every number, quote and page reference in a
+   note must be found on the cited page of the extracted text.
+5. **Verifier agent for the remainder**: scans, tables, figures,
+   equations, and any interpretation.
+
+For scans with no text layer: OCR by machine, an independent model read
+of the same page image, and a script that compares the two. Only pages
+where they differ go to a verifier. This scan route is a design and is
+**NOT VERIFIED**: OCR is not installed on the operator's machine yet.
+
+Agents do not make this cheap. Anthropic reports multi-agent runs at
+about 15 times the tokens of a chat
+(<https://www.anthropic.com/engineering/multi-agent-research-system>).
+What a separate agent buys is a small window with the source in full
+view when the claim is written. No study was found that measures loss
+per level of agent depth, so the vault's "one level deep" rule is
+reasoning and is labelled as such.
+
 ## The pattern in one sentence
 
 **Brief them like contractors, monitor them like processes, audit them
@@ -133,4 +210,8 @@ verify, fix, on segments small enough to finish.
 - [sources/skepticism-before-acceptance.md](sources/skepticism-before-acceptance.md): reference cases incl. Dick's IP-ban and VPS-paused (original: `Knowledge/patterns/skepticism-before-acceptance.md`)
 - [sources/tinytreads-pulse-excerpt.md](sources/tinytreads-pulse-excerpt.md): the stale-chip-registry "skepticism win" and the awaiting-empirical-confirmation discipline, contemporaneous
 - [sources/global-claude-rules.md](sources/global-claude-rules.md): tests-necessary-not-sufficient, N-consecutive-confirmations
+- [sources/verifier-agent.md](sources/verifier-agent.md), [sources/source-reader-agent.md](sources/source-reader-agent.md): the two custom agents (originals: `~/.claude/agents/`)
+- [sources/verify-textbook-SKILL.md](sources/verify-textbook-SKILL.md): the textbook profile and the new-source recipe (original: `~/.claude/skills/verify-textbook/SKILL.md`)
+- [sources/extract.py](sources/extract.py): the extraction script and its page check (original: `Knowledge/_meta/tools/extract.py`)
+- [sources/create-verify-fix-workflow.js](sources/create-verify-fix-workflow.js): the saved workflow (original: `Knowledge/.claude/workflows/create-verify-fix.js`)
 - Watchdog: `~/.claude/skills/agent-watchdog/SKILL.md` (quoted verbatim; runnable on the source machine)
