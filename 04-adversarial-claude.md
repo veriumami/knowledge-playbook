@@ -9,7 +9,7 @@
 
 Ask a model "which approach should I use?" and you get a confident answer
 shaped by your framing. Nothing pushed on the framing itself. The system
-documented here almost never asks one question and takes the answer.
+documented here is built to avoid asking one question and taking the answer.
 Decisions run through structures designed to surface disagreement.
 
 ## Structure 1: councils (built-in disagreement)
@@ -28,7 +28,7 @@ Two custom skills stage formal debate:
   **adversarially falsify each other** before any root cause is named.
   The rationale, verbatim: "a fix written without a confident root cause
   is a patch that hides the bug, not a fix that kills it." One advisor's
-  entire role (Luu) is demanding the measurement that would distinguish
+  role (Luu) is demanding the measurement that would distinguish
   two explanations. No hypothesis is accepted on intuition.
 
 The transferable move: **don't ask the model for the answer; ask it to
@@ -38,8 +38,8 @@ argument against your position before you trust your own.
 
 ## Structure 2: the cynical researcher
 
-For consequential choices (which model tier to use for a simulation
-cascade, which library, which approach), the pattern is: **background
+For consequential choices (which model tier to use for a matching
+cascade, which library, which approach), the pattern, by the operator's account (NOT VERIFIED against a file in this repo), is: **background
 research first, pros and cons in writing, recommendation last.** It is a
 cheaper, standing version of the council. A real example: the production
 LLM cascade routes matching decisions through three model tiers on
@@ -55,7 +55,9 @@ own cost optimization gets the skepticism treatment.
 The rule at the top of the personal config
 ([sources/global-claude-rules.md](sources/global-claude-rules.md)):
 **treat every verdict as a hypothesis until empirically validated.** That
-covers sub-agent verdicts, tool results, and "the docs say" claims alike.
+covers sub-agent verdicts and tool results; the pattern note
+([sources/skepticism-before-acceptance.md](sources/skepticism-before-acceptance.md))
+adds "the docs say..." claims.
 Its operational form:
 
 1. Find the contradiction. What observed behavior, database row, or log
@@ -65,25 +67,32 @@ Its operational form:
    preliminary evidence, not proof.
 4. Look for the analogous issue. A bug found in one place triggers an
    audit of every sibling.
-5. User pushback escalates skepticism, never defensiveness: "their
-   observation is data; your reasoning is hypothesis."
+5. Treat unit-test passes as necessary but not sufficient. Tests pin
+   code behavior; they do not prove the surrounding system accepts the
+   change.
+
+A separate rule in the same file covers pushback. User pushback escalates
+skepticism, never defensiveness: "Their observation is data; your
+reasoning is hypothesis."
 
 Why it's worth the cost, verbatim from the pattern note
 ([sources/skepticism-before-acceptance.md](sources/skepticism-before-acceptance.md)):
-skepticism costs "one extra verification pass… minutes"; accepting a wrong
-verdict costs "hours-to-days of debugging the next layer down… plus
-credibility damage." The asymmetry makes skepticism the dominant strategy.
+skepticism costs "one extra verification pass (DB query, log grep, sample read). Minutes." Accepting a wrong
+verdict costs "hours-to-days of debugging the next layer down once the wrong fix manifests. Plus
+credibility damage when the user catches the error." The asymmetry makes skepticism the dominant strategy.
 
 ## Structure 4: critique-driven iteration
 
 The research paper's strongest era began when a thesis advisor's critique
-surfaced **nine specific vulnerabilities** and each was worked through:
-match-rate audits, a model upgrade, corrected thresholds, transit-time
+surfaced **nine specific vulnerabilities** that were then worked through.
+The same era brought a match-rate and coverage audit, a move toward a
+nested logit, a corrected parcel-size threshold, and transit-time
 integration ([sources/historiography.md](sources/historiography.md),
 Era III). And the paper's defining insight came from *distrusting its own
 output*. When the data contradicted the food-desert framing (high-need
 tracts had MORE stores, not fewer), the contradiction was followed rather
-than smoothed over, and the project reframed around it (Era II, R2:
+than smoothed over, and the project reframed around it (Era II; R2 in
+[sources/verification-resolutions.md](sources/verification-resolutions.md):
 "treat a result that contradicts the literature as a signal, not a
 nuisance").
 
@@ -97,8 +106,8 @@ surfaces first. The working method was to anchor on **foundational and
 most-cited work** and on primary sources: the citation pass that added the
 canonical Nemhauser–Wolsey–Fisher bound is logged at v0.4
 ([sources/session-index.md](sources/session-index.md)), and the data side
-went as far as filing a USDA FOIA rather than trusting someone's summary
-of the data. The finished bibliography is 38 verified source markdowns
+went as far as filing a USDA FOIA
+([sources/presentation-concept.md](sources/presentation-concept.md)). The finished bibliography is 38 verified source markdowns (the count is the operator's; **NOT VERIFIED** against a file in this repo, which carries two samples)
 whose anchors are the field's standard references (Train 2009, Small &
 Rosen 1981, Allcott et al. 2019; see [sources/](sources/README.md)). The
 trail is visible in the outcome; the strategy itself was not written as a
@@ -109,7 +118,7 @@ cite-checked regardless of rank (see [02](02-no-inference-protocol.md)).
 
 ## Source
 
-- Council mechanics: `~/.claude/skills/council-simulation/SKILL.md`, `~/.claude/skills/debugging-council/SKILL.md` (quoted lines verbatim; skills runnable on the source machine)
+- Council mechanics: [setup/skills/council-simulation/SKILL.md](setup/skills/council-simulation/SKILL.md), [setup/skills/debugging-council/SKILL.md](setup/skills/debugging-council/SKILL.md) (quoted lines verbatim)
 - [sources/skepticism-before-acceptance.md](sources/skepticism-before-acceptance.md): cost asymmetry, 2026-05-01 reference cases (original: `Knowledge/patterns/skepticism-before-acceptance.md`)
 - [sources/global-claude-rules.md](sources/global-claude-rules.md): the personal-layer skepticism protocol
 - [sources/historiography.md](sources/historiography.md): Era II (reframe), Era III (nine vulnerabilities)

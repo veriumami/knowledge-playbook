@@ -25,8 +25,8 @@ path.
 
 ## Shell 1: the auditor (re-derive everything)
 
-`verify_preliminary_results.py` re-derives every result number in the
-working paper from the canonical source CSVs ("NO hand-typed numbers")
+`verify_preliminary_results.py` re-derives every §3.3 number in the
+paper from the canonical source CSVs ("NO hand-typed numbers")
 and prints a VERIFIED / MISMATCH ledger
 ([sources/verification-hub-README.md](sources/verification-hub-README.md)).
 
@@ -34,19 +34,19 @@ Two design details:
 
 1. **It runs on one command**, so verification is cheap enough to run
    after every change. Expensive verification is skipped verification.
-2. **A MISMATCH can be correct behavior.** After a model-run update, the
-   auditor deliberately flags the paper's stale number until the paper is
-   fixed. The flag *is* the feature. On its first clean run it caught
+2. **A MISMATCH can be correct behavior.** After the 2026-06-07 fix, the
+   auditor flags MISMATCH against the paper's stale borough-equity number;
+   the README states that flag is correct and signals the paper needs updating. The flag *is* the feature. On its first clean run it caught
    exactly one such stale figure ([sources/historiography.md](sources/historiography.md), Era V).
 
 ## Shell 2: single source of truth for parameters
 
-Fabricated parameters (see [02](02-no-inference-protocol.md)) were removed.
+Fabricated attributions (see [02](02-no-inference-protocol.md)) were removed.
 The deeper fix was structural: **one `calibrated_parameters.json`,
 every script loads from it, and a sweep confirms no hardcoded values
 remain** (R6, [sources/verification-resolutions.md](sources/verification-resolutions.md)).
-A stale value can no longer lurk in script #23 of 30, because script #23
-no longer contains values at all.
+A stale value can no longer linger in an individual script, because the
+sweep confirms no hardcoded values remain.
 
 ## Shell 3: markdown as a message bus (anki-bridge)
 
@@ -59,12 +59,10 @@ stdlib-only Python script and a folder of markdown files as the contract
 - A scheduled morning job **pulls** what's due into `inbox.md`.
 - The tutoring session reads `inbox.md` and writes proposed updates to
   `outbox.md`.
-- A scheduled evening job **pushes** `outbox.md` into Anki and appends to
-  an append-only `sync-log.md`.
+- A scheduled evening job **pushes** `outbox.md` into Anki.
 
 The model never touches the database. It reads one file and writes
-another. Deterministic code owns the actual mutation, the schedule, and
-the audit trail. This shape transfers to almost any tool you can't or
+another. Deterministic code owns the actual mutation and the schedule. This shape transfers to almost any tool you can't or
 shouldn't let a model drive directly: *model in the middle, files as the
 interface, scripts at the edges.*
 
@@ -78,18 +76,19 @@ resumes from state, not from a model's recollection of where things stood.
 
 ## Shell 5: restricted write surfaces
 
-The brain skill's automation may write only to the inbox, the logbooks,
-and telemetry. It may never write to curated notes
+The brain skill's scripts may write only to the inbox, the logbooks
+(`repos/<repo>/attempts.md`), telemetry, and the nightly refine reports. It may never write to curated notes
 ([sources/brain-SKILL.md](sources/brain-SKILL.md), "Behavior contract").
 This is the equivalent of database permissions, applied to a knowledge
-base: the non-deterministic component physically cannot corrupt the
-curated layer, no matter how a session goes.
+base: the skill's scripts and hooks never auto-write to the curated layer.
+The assistant itself follows a separate rule: it may write an atomic note
+into a domain folder, but only on an explicit ask.
 
 ## Why this matters more than better prompting
 
 Every shell above converts a *behavioral hope* ("the model probably won't
-hand-type a wrong number") into a *structural guarantee* ("numbers only
-enter the paper through the auditor's inputs"). Prompts drift, models
+hand-type a wrong number") into a *structural check* ("every §3.3 number
+in the paper is re-derived by the auditor and flagged on MISMATCH"). Prompts drift, models
 change, sessions vary. Scripts don't. When something must be true every
 time, put it in code and let the model work inside the shell.
 
@@ -101,4 +100,4 @@ time, put it in code and let the model work inside the shell.
 - [sources/historiography.md](sources/historiography.md): Era V (auditor's first catch)
 - [sources/anki-bridge-SPEC-excerpt.md](sources/anki-bridge-SPEC-excerpt.md): message-bus design (original: `Knowledge/Chinese/anki-bridge/SPEC.md`)
 - [sources/brain-SKILL.md](sources/brain-SKILL.md): write-surface contract
-- State files: `~/.claude/skills/alr-quiz/state.json`, `~/.claude/skills/daily-job-search/state.json` (paths verifiable on the source machine; not copied, one contains personal data)
+- State files: the quiz skill's and the job-application skill's `state.json` (operator account; the quiz skill was archived with its course on 2026-11-29; on the source machine only, not copied, one contains personal data)

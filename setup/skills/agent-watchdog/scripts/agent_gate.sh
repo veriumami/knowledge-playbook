@@ -40,6 +40,19 @@ except Exception:
 ti = d.get("tool_input") or {}
 print((ti.get("prompt") or "") + " " + (ti.get("description") or ""))
 ' 2>/dev/null || true)
+
+# Custom agents whose own instructions already carry the no-inference brief and the
+# verification requirement (~/.claude/agents/source-reader.md, verifier.md). For these
+# the brief and verify rails are built in; the single-segment scope must still be in
+# the spawn prompt. Added 2026-11-29.
+agent_type=$(printf '%s' "$input" | python3 -c '
+import json,sys
+try:
+    d = json.load(sys.stdin)
+except Exception:
+    sys.exit(0)
+print(((d.get("tool_input") or {}).get("subagent_type") or "").lower())
+' 2>/dev/null || true)
 [[ -z "${prompt// /}" ]] && exit 0
 
 p=$(printf '%s' "$prompt" | tr '[:upper:]' '[:lower:]')
@@ -50,6 +63,9 @@ has() { printf '%s' "$p" | grep -qE "$1"; }
 rail_brief=0; has '(no.inference|not verified|ground.truth|never infer|say not verified)' && rail_brief=1
 rail_chunk=0; has '(chunk|segment|section [0-9]|lesson [0-9]|unit [0-9]|one paper|single (paper|chapter|section|lesson|unit)|pages? [0-9]+[ ]?(-|to|through)[ ]?[0-9]+)' && rail_chunk=1
 rail_verify=0; has '(verif(y|ier|ied|ication)|spot.check|checked against|two.pass)' && rail_verify=1
+if [[ "$agent_type" == "source-reader" || "$agent_type" == "verifier" ]]; then
+  rail_brief=1; rail_verify=1
+fi
 
 missing_rails() {
   local m=""
@@ -97,6 +113,8 @@ research=0
 has '(peer.reviewed|literature|paper|papers|journal|pdf|sources?|research|study|studies|survey the)' && research=1
 briefed=0
 has '(no.inference|not verified|ground.truth|verbatim quote|cite a source|cited findings|say not verified)' && briefed=1
+
+[[ "$agent_type" == "source-reader" || "$agent_type" == "verifier" ]] && briefed=1
 
 if [[ "$research" -eq 1 && "$briefed" -eq 0 ]]; then
   echo "AGENT GATE (advisory): this looks like a research spawn but the prompt carries no no-inference briefing. Add the rules (quote-with-path, uncertainty defaults to NOT VERIFIED, never infer) so the agent's findings are verifiable. Proceeding anyway." >&2

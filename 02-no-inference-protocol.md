@@ -7,10 +7,10 @@
 ## The failure that started it
 
 Early in the research project, the model was asked to calibrate parameters
-"from the literature." Its output looked exactly like scholarship: format
-fixed effects attributed to Briesch (2009), Bell (1998), and Hillier (2017),
+from literature priors. Its output looked exactly like scholarship: format
+fixed effects attributed to Briesch, Bell, and Hillier,
 with plausible values and confident citations. **None of those papers
-estimate those parameters.** Some cited papers did not exist at all. The
+estimate those parameters.** Some citations did not exist at all. The
 fabrications were only caught in a dedicated verification pass weeks later
 (v2.7, March 20; [sources/session-index.md](sources/session-index.md)),
 after which every fabricated attribution was removed and the real parameters
@@ -54,12 +54,12 @@ Three design points worth noticing:
 
 ## Rail 2: creating source markdowns you can trust later
 
-The system keeps a markdown for every paper it relies on: 38 literature
-notes plus dedicated math references. These are only useful if their
+The system keeps a markdown for every paper it relies on: literature
+notes plus dedicated math references (count NOT VERIFIED against sources/). These are only useful if their
 *creation* is disciplined, because a markdown created sloppily poisons
 every later session that reads it. The creation protocol
 ([sources/literature-verification-protocol.md](sources/literature-verification-protocol.md),
-"Literature Verification Protocol v2.5") in short:
+"Literature Verification Protocol (v2.5)") in short:
 
 1. **Read the PDF page by page BEFORE touching the markdown.** The forcing
    function: the model must commit the source's actual content to the
@@ -67,16 +67,15 @@ every later session that reads it. The creation protocol
 2. **Output EVERY table in full. Every cell, every value.** Non-negotiable.
    This is the **needle-in-a-haystack legit-check**: transcribing full
    tables makes silent invention nearly impossible, because an invented
-   cell has nowhere to hide when the real table sits beside it. If quality
-   collapses anywhere, it collapses here first. That is exactly why the
-   step exists.
+   cell has nowhere to hide when the real table sits beside it. The protocol's own
+   words: "If I skip this step, quality collapses."
 3. **Output every equation exactly as written**, with variable definitions
    and page numbers.
 4. **Bibliographic details first**: year, sample size, author list,
    journal, DOI. The protocol notes these "have been wrong on every paper
    so far." The highest-frequency hallucination is the most mundane one.
 5. **Fabrication rules.** If the paper has no equations, say "Paper
-   presents no formal model." Do not upgrade a descriptive paper into a
+   presents no formal model/equations." Do not upgrade a descriptive paper into a
    regression paper. Do not invent table names or coefficients. If a value
    is unreadable, say so.
 6. **Two-pass verification.** After corrections, re-read the corrected
@@ -90,9 +89,9 @@ What the finished artifacts look like:
   citation block, core question, data/methods table, key findings, with a
   page number attached to essentially every number.
 - A **math reference** ([sources/sample-math-reference-nested-logit.md](sources/sample-math-reference-nested-logit.md)):
-  every equation carries its source, equation number, and page ("Train eq
-  3.10, p. 55"), plus a notation concordance table so symbols from three
-  sources can't be silently conflated.
+  source equations carry their source and, with one exception (Train eq 3.5), a page, and an equation number where the note gives one ("Train eq
+  3.10, p. 55"), plus a notation concordance table so symbols from two
+  sources and the project's own notation can't be silently conflated.
 
 ## Rail 3: referencing markdowns later (the citation audit)
 
@@ -115,11 +114,11 @@ quotes.
 ## Rail 4: a deterministic auditor as the last line
 
 Protocols 1–3 are still executed by a model. The final rail is not: a
-Python script re-derives every number in the paper from the source CSVs
+Python script re-derives every §3.3 number in the paper from the canonical source CSVs
 and prints VERIFIED or MISMATCH
 ([sources/verification-hub-README.md](sources/verification-hub-README.md)).
 On its first clean run it caught a stale figure left behind by a superseded
-model run, which is precisely the silent drift it was built to catch. See
+Monte Carlo run ([sources/historiography.md](sources/historiography.md), Era V), which is precisely the silent drift it was built to catch. See
 [03-deterministic-shells](03-deterministic-shells.md).
 
 ## Mapping to legal work

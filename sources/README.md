@@ -33,6 +33,11 @@ rule the system applies to PDFs vs markdowns.
 | `source-reader-agent.md` | `~/.claude/agents/source-reader.md` | The creator agent for one source segment |
 | `verify-textbook-SKILL.md` | `~/.claude/skills/verify-textbook/SKILL.md` | The textbook verification profile and the new-source recipe |
 | `extract.py` | `Knowledge/_meta/tools/extract.py` | Machine extraction with a per-page sanity check |
+| `compare_reads.py` | `Knowledge/_meta/tools/compare_reads.py` | Compares two independent reads of the same pages; numbers must match exactly |
+| `cite_check.py` | `Knowledge/_meta/tools/cite_check.py` | Checks that every number and quotation on a cited line is on the page it cites |
+| `new_project.py` | `Knowledge/_meta/tools/new_project.py` | Creates a project folder, its map row and its rule paths the same way every time |
+| `selftest.py` | `Knowledge/_meta/tools/selftest.py` | Feeds every checker known-good and planted-bad inputs |
+| `selftest-2026-11-30.txt` | output of `selftest.py`, run 2026-11-30 | The recorded result: 34 checks, 34 passed |
 | `create-verify-fix-workflow.js` | `Knowledge/.claude/workflows/create-verify-fix.js` | The saved create, verify, apply, re-verify workflow |
 
 Privacy note: personal workspaces (job applications, third-party documents)

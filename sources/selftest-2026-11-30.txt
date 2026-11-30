@@ -1,0 +1,36 @@
+PASS  extract.check   clean page                                   expected: accept; got: accept
+PASS  extract.check   empty page                                   expected: reject; got: reject: almost no text (0 chars): scan, image or blank pag
+PASS  extract.check   doubled glyphs                               expected: reject; got: reject: doubled glyphs (e.g. 'PPrroobb'): broken text laye
+PASS  extract.check   letters scrambled                            expected: reject; got: reject: only 17% of longer words are dictionary words: let
+PASS  extract.check   no vowels                                    expected: reject; got: reject: 100% of words have no vowel: scrambled or mis-enco
+PASS  extract.check   mostly symbols                               expected: reject; got: reject: 72% of characters are symbols: garbled text layer 
+PASS  extract.check   real words, shuffled order (known limit)     expected: accepted, and the limit is documented in the script; got: accepted
+PASS  extract.check   fluent text from the wrong page (known limit) expected: accepted, and the limit is documented in the script; got: accepted
+PASS  compare_reads   identical apart from spacing                 expected: exit 0; got: exit 0
+PASS  compare_reads   one digit differs (412 vs 421)               expected: exit 1, names both numbers; got: exit 1
+PASS  compare_reads   one word differs (positive vs negative)      expected: exit 1; got: exit 1
+PASS  compare_reads   page missing from one read                   expected: exit 1; got: exit 1
+PASS  cite_check      correct note, number formats vary            expected: exit 0; got: exit 0
+PASS  cite_check      wrong number                                 expected: exit 1 with NOT FOUND; got: exit 1
+PASS  cite_check      right number, wrong page                     expected: exit 1 with ELSEWHERE; got: exit 1
+PASS  cite_check      altered quotation                            expected: exit 1 with NOT FOUND; got: exit 1
+PASS  cite_check      cited page does not exist                    expected: exit 1 with NO SUCH PAGE; got: exit 1
+PASS  cite_check      number with no citation (--strict)           expected: exit 1 with UNCITED; got: exit 1
+PASS  playbook audit  clean copy                                   expected: 0 mismatches; got: ok
+PASS  playbook audit  planted dead link                            expected: reports the dead link; got: reported
+PASS  spawn gate      unrailed extraction                          expected: refused; got: refused
+PASS  spawn gate      railed extraction                            expected: allowed; got: allowed
+PASS  spawn gate      source-reader with a segment                 expected: allowed; got: allowed
+PASS  spawn gate      source-reader with no segment                expected: refused; got: refused
+PASS  spawn gate      ordinary code search                         expected: allowed; got: allowed
+PASS  intake hook     short message                                expected: silent; got: silent
+PASS  intake hook     1000-character message                       expected: reminder; got: reminder
+PASS  intake hook     long slash command                           expected: silent; got: silent
+PASS  private scan    planted password in a tracked file           expected: exit 1, file named; got: exit 1
+PASS  private scan    the real public folders                      expected: clean; got: clean
+PASS  new_project     folder already exists                        expected: refuse (exit 1); got: exit 1
+PASS  new_project     name tries to leave the vault                expected: refuse (exit 1); got: exit 1
+PASS  new_project     map row and rule paths written               expected: both present; got: present
+PASS  new_project     same inputs in two empty vaults              expected: identical trees; got: identical
+
+34 checks, 34 passed, 0 failed

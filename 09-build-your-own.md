@@ -7,7 +7,7 @@
 ## When a workflow deserves to become a skill
 
 Don't build a skill for everything. The signal, borrowed from the vault's
-own entry bar ([sources/how-this-vault-works.md](sources/how-this-vault-works.md)):
+own entry signal ([sources/vault-README.md](sources/vault-README.md), which says "re-explaining the same trick to Claude in a new project"; adapted here to skills):
 **when you find yourself re-explaining the same procedure to Claude in a
 new session, that procedure wants to be externalized.** One-offs stay
 one-offs. Repeated shape becomes a skill.
@@ -19,7 +19,7 @@ A skill is worth it when all three hold:
 
 ## The anatomy of a skill
 
-Every custom skill here has the same parts (see
+The custom skills here draw on the same parts, though not every skill has all four (see
 [sources/exam-prep-SKILL.md](sources/exam-prep-SKILL.md),
 [sources/brain-SKILL.md](sources/brain-SKILL.md)):
 
@@ -27,11 +27,11 @@ Every custom skill here has the same parts (see
   phrases matter as much as the instructions), then the procedure.
 - **Scripts**: the [deterministic shell](03-deterministic-shells.md).
   Anything that must be exact lives here, not in the prose.
-- **State**: a `state.json` or a set of markdown files the skill reads
+- **State**: a set of markdown files the skill reads
   and writes, so progress survives across sessions.
 - **A behavior contract**: what the skill's automation may and may not
   write to. The brain skill's is the model: scripts touch only the inbox,
-  logbooks, and telemetry; curated content stays human-triggered.
+  logbooks, telemetry, and the nightly refine reports; curated content stays human-triggered.
 
 Anthropic ships a **skill-creator** skill that scaffolds this for you and
 can even run evals on a skill's trigger accuracy. Use it rather than
@@ -42,7 +42,7 @@ rails) is the part it can't decide for you.
 
 - **Plan mode at complex junctures.** For anything non-trivial, the
   workflow is: explore read-only, write a plan, get it approved, *then*
-  act. This very playbook was built that way. The plan was reviewed and
+  act. This very playbook was built that way. By the operator's account (NOT VERIFIED: the plan file is not copied into sources/), the plan was reviewed and
   revised three times before any file was written. The value is catching
   a wrong assumption while it's still a paragraph, not a deployed site.
 - **The three-layer memory** from [01](01-knowledge-system.md). Put each
@@ -112,15 +112,16 @@ into Claude and it interviews you into a personalized vault (your field, your fo
 your citation strictness) instead of a generic template. The install brings the kit
 (brain, the agent gate via agent-watchdog, council-simulation, optionally
 debugging-council), [per-session auto-logging](01-knowledge-system.md), and the nightly
-polish, all reversible with `setup/uninstall.sh`. That gives you a self-logging,
+polish. `setup/uninstall.sh` removes the hooks and the nightly job; it leaves the skill files and vault content in place. That gives you a self-logging,
 self-enforcing vault out of the box; the day-by-day patterns above are what to do
 *inside* it.
 
 ## Source
 
-- [sources/how-this-vault-works.md](sources/how-this-vault-works.md): the "re-explaining the same trick" entry signal, the three-part bar
+- [sources/vault-README.md](sources/vault-README.md): the "re-explaining the same trick" entry signal
+- [sources/how-this-vault-works.md](sources/how-this-vault-works.md): the three-part bar (Cross-project, Stable, Concrete), adapted here to skills
 - [sources/exam-prep-SKILL.md](sources/exam-prep-SKILL.md), [sources/brain-SKILL.md](sources/brain-SKILL.md): skill anatomy, behavior contract
 - [sources/alr-invocation.md](sources/alr-invocation.md): the invocation-block template
-- Skill-creator: the `skill-creator` skill shipped in this environment (scaffolds and evals a new skill)
+- Skill-creator: the `skill-creator` skill shipped in this environment (scaffolds and evals a new skill). NOT VERIFIED: no copy in sources/; operator account.
 - Plan-mode habit: `plan-before-complex-work` operator preference (session memory). This playbook's own plan file is the worked example.
 - The law starter kit is authored guidance built from the cited patterns. It is an application, not a documented prior practice.

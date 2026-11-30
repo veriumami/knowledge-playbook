@@ -18,7 +18,7 @@ produce a confident, plausible claim it cannot support. Apply
   dose-specific, supplement-related, or contraindication-adjacent.
 - Prefer **foundational / consensus sources** (major clinical guidelines,
   systematic reviews) over whatever surfaces first. This is the same
-  [sourcing strategy](04-adversarial-claude.md) as the literature review.
+  [sourcing strategy](04-adversarial-claude.md) as the literature review (operator account; labelled NOT VERIFIED as a contemporaneous rule in 04).
 
 The honest boundary: this is a **method for evaluating claims, not medical
 advice.** For anything with real stakes, the verified source points you to
@@ -28,11 +28,11 @@ a clinician, not away from one.
 
 Knowing a routine and doing it are different problems, and the second is a
 scheduling problem. That is exactly what [deterministic shells](03-deterministic-shells.md)
-are for. The same scheduled-job machinery that runs the anki-bridge pull
-each morning and the storefront weight-sweep continuously
-([07](07-case-study-practical.md)) runs a health routine the same way: a
-scheduled task fires the reminder or logs the check-in, and an append-only
-file holds the history. The model can help design the routine and adapt it
+are for. The same scheduled-job machinery specified to run the anki-bridge morning pull
+(and, on the same code-enforces-it principle, the storefront sweep-plus-webhook that keeps enforcing variant weights; how that sweep is scheduled is NOT VERIFIED in the excerpt)
+([07](07-case-study-practical.md)) can run a health routine the same way (this playbook proposes; no such job is in the sources): a
+scheduled task fires the reminder or logs the check-in, and a file
+holds the history. The model can help design the routine and adapt it
 from the logged history. The *firing* is code, so it happens whether or not
 you (or a session) remember.
 
@@ -48,5 +48,5 @@ somewhere new.
 - Method reuse only. This chapter introduces no new sourced practice. It
   applies [02](02-no-inference-protocol.md), [03](03-deterministic-shells.md),
   and [04](04-adversarial-claude.md) to a new domain.
-- Scheduling machinery: the launchd jobs behind [sources/anki-bridge-SPEC-excerpt.md](sources/anki-bridge-SPEC-excerpt.md) and the staacked sweep in [sources/staacked-pulse-excerpt.md](sources/staacked-pulse-excerpt.md).
+- Scheduling machinery: the launchd jobs behind [sources/anki-bridge-SPEC-excerpt.md](sources/anki-bridge-SPEC-excerpt.md). The staacked sweep-plus-webhook in [sources/staacked-pulse-excerpt.md](sources/staacked-pulse-excerpt.md) is cited as code-enforced invariance; that excerpt does not say how the sweep is scheduled (NOT VERIFIED as a scheduled job).
 - No health-specific source is cited because no specific health claim is made. By design.

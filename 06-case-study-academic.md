@@ -31,11 +31,12 @@ changelog ([sources/historiography.md](sources/historiography.md),
   attributions found and removed, parameters re-calibrated from data
   (β_d −0.20 → −3.29) (R5). One parameters file, no hardcoded values (R6).
   A difference-in-differences result exposed as a *data-redaction
-  artifact* (−22 points → +3 after correction) and demoted honestly (R8).
+  artifact* (−22 points → about +3 after correction), with the affected
+  parameter demoted to unidentified (R8).
   An unobservable parameter replaced with a breakeven threshold rather
   than an invented number (R9).
 - **Era V (June).** The loop closes: written ground-truth rules (R10),
-  the one-command auditor that re-derives every number (R11), and a
+  the reproducible auditor that re-derives every number (R11), and a
   verification hub fixing canonical data locations (R12). The auditor's
   first clean run caught one stale figure. Proof of concept.
 
@@ -56,7 +57,7 @@ A custom skill with two modes
   distinctive part, a **style layer**. `prof-solution-patterns.md` records
   how the professor structures an answer; `verbiage-glossary.md` records
   the phrases he actually uses. The goal is calibration, not copying:
-  "write in his voice without copying his words," with verbatim copying
+  "use his voice without literally being his words," with verbatim copying
   named as plagiarism even where AI is allowed.
 - **ANSWER** drafts one question at a time. Its first quality rule is a
   deterministic shell: **"Run code before writing prose interpretation.
@@ -66,11 +67,11 @@ A custom skill with two modes
 
 The invocation pattern is worth stealing wholesale. A per-course
 `INVOCATION.md` ([sources/alr-invocation.md](sources/alr-invocation.md))
-holds every parameter: paths, output format, deadline, **the AI policy
-verbatim** ("AI explicitly allowed… No human help"), a source-weighting
-hierarchy (professor's solutions = "GOLD / BIBLE", homework solutions =
-CRITICAL, slides = CONTEXT), and hard writing-style constraints that
-override everything else. A fresh session pasted this one file and had
+holds every parameter: paths, output format, deadline, **the AI policy**
+("AI explicitly allowed… No human help"), a source-weighting
+hierarchy (the professor's R and Rmd code files = "GOLD / BIBLE", homework
+solution PDFs and Rmds = CRITICAL, slides and lecture notes = CONTEXT), and hard writing-style constraints that
+override any conflicting professor-style pattern. A fresh session pastes this one file and has
 the entire working contract.
 
 ## Course systems 2 and 3: the same shape, different constraints
@@ -80,7 +81,7 @@ the entire working contract.
   sheet, question catalogs mapping every practice question to its method
   and trap, and an **OCR audit** spot-checking rendered formulas against
   the PDF originals. That audit is the no-inference habit applied to the
-  system's own study materials (`Knowledge/ACDA/study/README.md`).
+  system's own study materials (operator's files, not copied here).
 - **alr-quiz**: for an in-class multiple-choice final, a quiz skill that
   generates questions *from the ingested corpus* (not from the model's
   general knowledge), cites the source unit for every answer, and keeps
@@ -102,5 +103,5 @@ the entire working contract.
 - [sources/historiography.md](sources/historiography.md), [sources/session-index.md](sources/session-index.md), [sources/verification-resolutions.md](sources/verification-resolutions.md): the paper's eras, R1–R12, all figures quoted (5.86 vs 2.86; −0.20 → −3.29; −22 → +3)
 - [sources/exam-prep-SKILL.md](sources/exam-prep-SKILL.md): BUILD/ANSWER modes, quality rules (original: `~/.claude/skills/exam-prep/SKILL.md`)
 - [sources/alr-invocation.md](sources/alr-invocation.md): the real invocation block (original: `Knowledge/school/alr-final/INVOCATION.md`)
-- ACDA: `Knowledge/ACDA/study/README.md` (cheat-sheet, question-catalog, and OCR-audit structure; not copied, course-specific)
-- alr-quiz: `~/.claude/skills/alr-quiz/SKILL.md` + `state.json`
+- ACDA: the course's `study/README.md` in the operator's vault (cheat-sheet, question-catalog, and OCR-audit structure; not copied, course-specific, so the ACDA bullet is operator account and **NOT VERIFIED** here)
+- alr-quiz: the skill's `SKILL.md` + `state.json`, archived on the operator's machine after the course ended (not copied, so the alr-quiz bullet is operator account and **NOT VERIFIED** here)

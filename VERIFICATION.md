@@ -4,21 +4,47 @@ This playbook argues for a no-inference discipline
 ([02-no-inference-protocol](02-no-inference-protocol.md)). It would be
 self-defeating not to apply that discipline to itself. This is the ledger.
 
-Audited 2026-07-10 and re-run 2026-11-18 (after the kit 3.2 agent-policy change) by a script that walks the repo and checks that every
+Audited 2026-07-10, re-run 2026-11-18 (after the kit 3.2 agent-policy change) and 2026-11-30 (counts below are from that run) by a script that walks the repo and checks that every
 internal link, every GitHub citation (here and on the portfolio site), and
 every `sources/` manifest entry resolves to a real file. A manual
 spot-check then compared the specific figures quoted in the docs against
 the source copies. No hand-typed pass marks; the link results are derived
 from the tree.
 
+## Second audit, 2026-11-30: claims, not only links
+
+The link audit below proves that a citation points at a file. It does not prove the
+file says what the chapter claims. On 2026-11-30 each chapter (01 to 10) was checked
+claim by claim by a read-only verifier agent, one agent per chapter, against the files
+it cites.
+
+| Pass | Claims | Verified | Partial | Interpretation or labelled | Not verified |
+|---|---:|---:|---:|---:|---:|
+| First | 378 | 172 | 93 | 79 | 34 |
+| After corrections | 430 | 260 | 20 | 142 | 8 |
+
+What the first pass found: quotations that were close but not verbatim, citations
+pointing at the wrong source file, counts and dates with no file behind them. One
+copied source excerpt was also trimmed of a detail that should not have been copied. 100
+exact corrections were applied after their quoted evidence was matched to the source
+files by script and by hand. The 20 partials and 8 unverified items from the second
+pass were then corrected or labelled in the text. A third pass has NOT been run, so
+this revision's state is "corrected", not "re-verified". The verifier's verdicts are
+themselves model output: two of its findings were spot-checked by hand on an earlier
+trial and held, and every quotation it offered as evidence in the first pass was
+searched for in the source files.
+
+Also new: `sources/selftest.py` feeds each checking script known-good and planted-bad
+input (34 checks; recorded output in `sources/selftest-2026-11-30.txt`).
+
 ## Link + citation resolution
 
 | Check | Verified | Mismatch |
 |---|---:|---:|
-| Internal markdown links (relative paths, incl. `sources/`) | 155 | 0 |
-| `sources/README.md` manifest entries exist | 21 | 0 |
+| Internal markdown links (relative paths, incl. `sources/`) | 180 | 0 |
+| `sources/README.md` manifest entries exist | 31 | 0 |
 | GitHub blob citations on the portfolio site HTML | 15 | 0 |
-| **Total** | **191** | **0** |
+| **Total** | **226** | **0** |
 
 Every "source →" link on the site and every cross-link in the docs points
 at a file that exists in this repo. The portfolio site now spans eight pages

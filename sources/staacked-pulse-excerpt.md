@@ -30,6 +30,6 @@ to 8 items/24 lb; >8-item carts get no rate by DESIGN — user accepts the
 block, policy states the 8-item cap); Accessibility page live at
 /pages/accessibility (WCAG 2.1 AA statement, page id 122962804915).
 **VA docs live**: staacked-catalog.netlify.app/how-it-works.html.
-**Review page v2** (2026-07-07): password gates the PAGE (pw = REVIEW_PW
-= Warehouse2025!, old pw dead); per-photo × ejects one shoe; floating
+**Review page v2** (2026-07-07): password gates the PAGE (pw redacted from this
+copy, old pw dead); per-photo × ejects one shoe; floating
 basket + group-name AUTOCOMPLETE replaces key-based merging; machine

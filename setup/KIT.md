@@ -81,6 +81,12 @@ class) complete create, verify, fix sequences reliably when the segments are sma
 the rails now carry the load that the ban used to. On older models, set
 `AGENT_GATE_STRICT=1` to get the 3.1 behavior back.
 
+3.2.1 (2026-11-30): the gate recognises two custom agent types, `source-reader` and
+`verifier`, whose own definitions already carry the no-inference brief and the
+verification requirement. For those, only the single-segment scope must be in the spawn
+prompt. The definitions are in the playbook's `sources/` folder; the kit does not install
+them, so on a machine without them this branch never fires and behaviour is as in 3.2.
+
 ## Platform notes
 
 macOS is fully supported (launchd runs the nightly polish). On Linux, everything works
