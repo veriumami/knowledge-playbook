@@ -6,7 +6,7 @@
 
 ## The paper: five eras, twelve rails
 
-An empirical economics working paper: a nested-logit store-choice model
+An empirical working paper: a nested-logit discrete-choice model
 with a Monte Carlo placement optimization for NYC's proposed municipal
 supermarkets. What matters here is not the economics but the *method
 trail*, reconstructed in a historiography from the contemporaneous

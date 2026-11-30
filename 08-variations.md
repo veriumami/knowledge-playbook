@@ -32,7 +32,7 @@ do not invent."
 
 Not every design pass is a formal brief. The staacked storefront evolved
 its UI *implicitly*: iterating on the live site with design judgment
-applied in-loop rather than specced up front. The pulse file's current-state entry reads like a
+applied in-loop rather than specced up front (operator account; the excerpt records the changes in rounds, not how they were decided). The pulse file's current-state entry reads like a
 design diary: header weight, size-group label colors, brand-green for item
 names with volt reserved for calls-to-action, a two-row mobile header
 replacing a drawer, homepage section ordering

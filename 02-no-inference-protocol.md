@@ -54,8 +54,8 @@ Three design points worth noticing:
 
 ## Rail 2: creating source markdowns you can trust later
 
-The system keeps a markdown for every paper it relies on: literature
-notes plus dedicated math references (count NOT VERIFIED against sources/). These are only useful if their
+The system keeps markdowns for the papers it relies on: literature
+notes plus dedicated math references (count and completeness NOT VERIFIED against sources/). These are only useful if their
 *creation* is disciplined, because a markdown created sloppily poisons
 every later session that reads it. The creation protocol
 ([sources/literature-verification-protocol.md](sources/literature-verification-protocol.md),
@@ -89,7 +89,7 @@ What the finished artifacts look like:
   citation block, core question, data/methods table, key findings, with a
   page number attached to essentially every number.
 - A **math reference** ([sources/sample-math-reference-nested-logit.md](sources/sample-math-reference-nested-logit.md)):
-  source equations carry their source and, with one exception (Train eq 3.5), a page, and an equation number where the note gives one ("Train eq
+  source equations carry their source and in most cases a page (Train eq 3.5 and the McFadden (1978) social-surplus result carry none), and an equation number where the note gives one ("Train eq
   3.10, p. 55"), plus a notation concordance table so symbols from two
   sources and the project's own notation can't be silently conflated.
 

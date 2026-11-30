@@ -51,7 +51,7 @@ sweep confirms no hardcoded values remain.
 ## Shell 3: markdown as a message bus (anki-bridge)
 
 The Chinese-study pipeline connects Anki (a desktop flashcard app) to
-Claude tutoring sessions. The two can't talk directly, because the AI
+Cowork tutoring sessions. The two can't talk directly, because the AI
 sandbox can't reach the desktop app's local port. The bridge is a
 stdlib-only Python script and a folder of markdown files as the contract
 ([sources/anki-bridge-SPEC-excerpt.md](sources/anki-bridge-SPEC-excerpt.md)):

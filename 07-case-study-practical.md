@@ -32,7 +32,7 @@ log:
 - **Model calls are tiered by cost.** The same
   pipeline routes ambiguous match candidates through a cost-ascending LLM cascade,
   with the tier assumptions themselves flagged for verification
-  (see [04](04-adversarial-claude.md)).
+  (see [04](04-adversarial-claude.md); original note: `Knowledge/patterns/llm-cascade-tier-verification.md`).
 
 ## staacked: a Shopify storefront with an ops loop
 

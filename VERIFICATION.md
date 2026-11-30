@@ -22,14 +22,18 @@ it cites.
 |---|---:|---:|---:|---:|---:|
 | First | 378 | 172 | 93 | 79 | 34 |
 | After corrections | 430 | 260 | 20 | 142 | 8 |
+| Third pass | 374 | 254 | 3 | 112 | 5 |
 
 What the first pass found: quotations that were close but not verbatim, citations
 pointing at the wrong source file, counts and dates with no file behind them. One
 copied source excerpt was also trimmed of a detail that should not have been copied. 100
 exact corrections were applied after their quoted evidence was matched to the source
 files by script and by hand. The 20 partials and 8 unverified items from the second
-pass were then corrected or labelled in the text. A third pass has NOT been run, so
-this revision's state is "corrected", not "re-verified". The verifier's verdicts are
+pass were corrected or labelled, and a third pass was run the same day. It left 3
+partials and 5 unverified items; ten further exact corrections were applied for those.
+A fourth pass has not been run, so 8 rows are "corrected after the last check" rather
+than re-verified. Claim counts differ between passes because each verifier splits a
+chapter into claims in its own way. The verifier's verdicts are
 themselves model output: two of its findings were spot-checked by hand on an earlier
 trial and held, and every quotation it offered as evidence in the first pass was
 searched for in the source files.

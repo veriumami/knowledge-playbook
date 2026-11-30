@@ -45,7 +45,7 @@ cheaper, standing version of the council. A real example: the production
 LLM cascade routes matching decisions through three model tiers on
 cost-vs-accuracy assumptions, and the vault note about it refuses to let
 those assumptions rest. It flags the hit rates as "**architectural
-assumptions, not empirical measurements**" and specifies the verification
+assumptions**, not empirical measurements" and specifies the verification
 harness that would make tier-routing decisions from agreement data instead
 (`Knowledge/patterns/llm-cascade-tier-verification.md`). Even the system's
 own cost optimization gets the skepticism treatment.
@@ -71,7 +71,7 @@ Its operational form:
    code behavior; they do not prove the surrounding system accepts the
    change.
 
-A separate rule in the same file covers pushback. User pushback escalates
+A separate rule in the personal config ([sources/global-claude-rules.md](sources/global-claude-rules.md)) covers pushback. User pushback escalates
 skepticism, never defensiveness: "Their observation is data; your
 reasoning is hypothesis."
 
@@ -108,8 +108,8 @@ canonical Nemhauser–Wolsey–Fisher bound is logged at v0.4
 ([sources/session-index.md](sources/session-index.md)), and the data side
 went as far as filing a USDA FOIA
 ([sources/presentation-concept.md](sources/presentation-concept.md)). The finished bibliography is 38 verified source markdowns (the count is the operator's; **NOT VERIFIED** against a file in this repo, which carries two samples)
-whose anchors are the field's standard references (Train 2009, Small &
-Rosen 1981, Allcott et al. 2019; see [sources/](sources/README.md)). The
+and the two samples copied into this repo cover Train 2009, Small &
+Rosen 1981 and Allcott et al. 2019 (see [sources/](sources/README.md); that these are the field's standard references is the operator's characterisation, **NOT VERIFIED** against a file in this repo). The
 trail is visible in the outcome; the strategy itself was not written as a
 rule at the time, and is attributed to the operator. For law the exact
 analogue already exists: controlling authority first, most-cited

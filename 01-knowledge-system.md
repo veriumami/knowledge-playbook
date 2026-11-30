@@ -61,7 +61,7 @@ copying:
    read in full before use. The per-session token budget stays tight
    ([sources/how-this-vault-works.md](sources/how-this-vault-works.md)).
 2. **Scripts have a restricted write surface.** The skill's automation may
-   only write to `inbox/`, the logbooks, telemetry, and the nightly refine reports (the session auto-log additionally writes each project's own `CHANGELOG.md`). It never writes to
+   only write to `inbox/`, the logbooks, telemetry, and the nightly refine reports (the session auto-log additionally writes each project's own `CHANGELOG.md`, and the nightly polish writes `repos/<name>/SESSION_INDEX.md`; [setup/SETUP.md](setup/SETUP.md)). It never writes to
    the curated domain notes. Curation stays human-triggered ("crystallize
    this"), so the vault can't silt up with machine-generated notes.
 3. **Tracking system, not learning system.** The skill records what
