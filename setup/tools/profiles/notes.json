@@ -1,0 +1,43 @@
+{
+ "for": "Class notes or homework, typed or handwritten",
+ "types": [
+  {
+   "type": "heading",
+   "kind": "quote",
+   "rule": "Every heading, problem number or date line, verbatim. context = 'heading'."
+  },
+  {
+   "type": "statement",
+   "kind": "quote",
+   "rule": "Every problem statement, definition or rule written in words, verbatim, at most 400 characters. context = the problem number or heading it sits under."
+  },
+  {
+   "type": "equation",
+   "kind": "equation",
+   "rule": "Every line of mathematics that stands on its own. Value = LaTeX. context = the problem number or heading it sits under."
+  },
+  {
+   "type": "answer",
+   "kind": "number",
+   "rule": "Every final or boxed numeric answer. Value exactly as written. context = 3 to 8 CONSECUTIVE words copied exactly from the page, taken from immediately before or after the number in the same sentence (a script matches these words against the page text; a paraphrase or a description in your own words will fail and the item will be thrown back)."
+  },
+  {
+   "type": "flag",
+   "kind": "quote",
+   "rule": "Anything the writer marked as important or tested (boxed, starred, underlined, 'on the exam', 'know this'). Value verbatim. context = 'flagged'."
+  },
+  {
+   "type": "annotation",
+   "kind": "annotation",
+   "rule": "Anything added to the page by hand or after printing: margin notes, underlined or highlighted passages, corrections, a grader's marks, stamps. Value = the handwritten words exactly, or for an underline or highlight the printed words it marks. context = who or what it is, in a few words from what is visible ('margin note beside paragraph 2', 'grader, red ink', 'highlight'). Never merge an annotation into the printed text, and never list printed text as an annotation."
+  }
+ ],
+ "name": "notes",
+ "note": "List EVERY instance of each type on the pages you are given, top to bottom. Do not choose the important ones: completeness is the point, selection happens later.",
+ "read_twice": [
+  "annotation",
+  "equation",
+  "table_cell"
+ ],
+ "handwritten": "For pages with no text layer, do not itemise. Use `ingest.py tbrief` twice and `ingest.py adopt`: two agreeing transcriptions become the page text and are the product. Measured 2026-11-30: transcriptions agreed on 3 of 3 pages, itemised lists on about half the items."
+}

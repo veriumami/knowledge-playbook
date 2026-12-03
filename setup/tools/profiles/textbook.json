@@ -1,0 +1,52 @@
+{
+ "for": "A textbook chapter or lecture slides",
+ "types": [
+  {
+   "type": "definition",
+   "kind": "quote",
+   "rule": "Every sentence that defines a term: anything labelled Definition, or a sentence of the form 'X is called', 'we say that', 'X is defined as'. Value = the defining sentence verbatim, at most 400 characters. context = its label (e.g. 'Definition 2.2.1') or the term defined."
+  },
+  {
+   "type": "result",
+   "kind": "quote",
+   "rule": "Every labelled Theorem, Proposition, Lemma, Corollary, Law or Rule. Value = its statement verbatim, at most 400 characters (not the proof). context = its label."
+  },
+  {
+   "type": "equation",
+   "kind": "equation",
+   "rule": "Every displayed (set-off) equation. Value = LaTeX. context = its printed number, or the label of the result or example it belongs to."
+  },
+  {
+   "type": "example",
+   "kind": "quote",
+   "rule": "Every labelled Example or worked problem: value = its first sentence verbatim (the statement of what is asked), at most 300 characters. context = its label."
+  },
+  {
+   "type": "answer",
+   "kind": "number",
+   "rule": "Every final numeric answer or stated probability in running text. Value exactly as printed. context = 3 to 8 CONSECUTIVE words copied exactly from the page, taken from immediately before or after the number in the same sentence (a script matches these words against the page text; a paraphrase or a description in your own words will fail and the item will be thrown back)."
+  },
+  {
+   "type": "table",
+   "kind": "table_cell",
+   "rule": "Every cell of every table, all rows. row = row label as printed, col = column header as printed, context = table number or caption start."
+  },
+  {
+   "type": "reference",
+   "kind": "name",
+   "rule": "Every cross-reference to a numbered section, theorem, example or exercise, exactly as printed (e.g. 'Theorem 2.3.1', 'Example 1.4.2')."
+  },
+  {
+   "type": "annotation",
+   "kind": "annotation",
+   "rule": "Anything added to the page by hand or after printing: margin notes, underlined or highlighted passages, corrections, a grader's marks, stamps. Value = the handwritten words exactly, or for an underline or highlight the printed words it marks. context = who or what it is, in a few words from what is visible ('margin note beside paragraph 2', 'grader, red ink', 'highlight'). Never merge an annotation into the printed text, and never list printed text as an annotation."
+  }
+ ],
+ "name": "textbook",
+ "note": "List EVERY instance of each type on the pages you are given, top to bottom. Do not choose the important ones: completeness is the point, selection happens later.",
+ "read_twice": [
+  "annotation",
+  "equation",
+  "table_cell"
+ ]
+}

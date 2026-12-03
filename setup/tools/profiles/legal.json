@@ -1,0 +1,52 @@
+{
+ "for": "A court opinion, statute or regulation",
+ "types": [
+  {
+   "type": "caption",
+   "kind": "quote",
+   "rule": "On a first page: the case name, the court, the docket number, the decision date, each verbatim as its own item. context = 'case name', 'court', 'docket', 'date'."
+  },
+  {
+   "type": "holding",
+   "kind": "quote",
+   "rule": "Every sentence in which the court states what it holds, concludes or decides ('we hold', 'we conclude', 'held:', 'we therefore', 'the judgment is'). Value verbatim, at most 400 characters. context = 'holding' or 'disposition', plus 'majority', 'concurrence' or 'dissent' when the page shows which opinion it is in."
+  },
+  {
+   "type": "rule",
+   "kind": "quote",
+   "rule": "Every sentence stating a legal rule, test or standard in general terms. Value verbatim, at most 400 characters. context = 'rule' plus majority/concurrence/dissent when shown."
+  },
+  {
+   "type": "reasoning",
+   "kind": "quote",
+   "rule": "Every sentence in which the court gives a reason, characterises a precedent or the parties' arguments, or states what happened in earlier cases (the narrative of the argument, not only its conclusions). Value verbatim, at most 400 characters. context = 'reasoning' plus majority/concurrence/dissent when shown. A citation alone is never a reason: capture the sentence that says what the cited authority stands for."
+  },
+  {
+   "type": "statutory_text",
+   "kind": "quote",
+   "rule": "Every quoted or printed passage of a statute, constitution or regulation, verbatim, at most 400 characters per item (split longer text at subsection marks). context = the section and subsection as printed."
+  },
+  {
+   "type": "authority",
+   "kind": "name",
+   "rule": "Every citation to a case, statute, rule or constitutional provision, exactly as printed, including reporter volume and page (e.g. 'Chevron U. S. A. Inc. v. Natural Resources Defense Council, Inc., 467 U. S. 837')."
+  },
+  {
+   "type": "figure",
+   "kind": "number",
+   "rule": "Every number in running text other than those inside citations and other than page or footnote markers (vote counts, dates as numbers, amounts, years). context = 3 to 8 CONSECUTIVE words copied exactly from the page, taken from immediately before or after the number in the same sentence (a script matches these words against the page text; a paraphrase or a description in your own words will fail and the item will be thrown back)."
+  },
+  {
+   "type": "annotation",
+   "kind": "annotation",
+   "rule": "Anything added to the page by hand or after printing: margin notes, underlined or highlighted passages, corrections, a grader's marks, stamps. Value = the handwritten words exactly, or for an underline or highlight the printed words it marks. context = who or what it is, in a few words from what is visible ('margin note beside paragraph 2', 'grader, red ink', 'highlight'). Never merge an annotation into the printed text, and never list printed text as an annotation."
+  }
+ ],
+ "name": "legal",
+ "note": "List EVERY instance of each type on the pages you are given, top to bottom. Do not choose the important ones: completeness is the point, selection happens later.",
+ "read_twice": [
+  "annotation",
+  "equation",
+  "table_cell"
+ ]
+}

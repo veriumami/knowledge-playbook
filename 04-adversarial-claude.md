@@ -118,7 +118,7 @@ cite-checked regardless of rank (see [02](02-no-inference-protocol.md)).
 
 ## Source
 
-- Council mechanics: [setup/skills/council-simulation/SKILL.md](setup/skills/council-simulation/SKILL.md), [setup/skills/debugging-council/SKILL.md](setup/skills/debugging-council/SKILL.md) (quoted lines verbatim)
+- Council mechanics: [setup/v3/skills/council-simulation/SKILL.md](setup/v3/skills/council-simulation/SKILL.md), [setup/v3/skills/debugging-council/SKILL.md](setup/v3/skills/debugging-council/SKILL.md) (quoted lines verbatim)
 - [sources/skepticism-before-acceptance.md](sources/skepticism-before-acceptance.md): cost asymmetry, 2026-05-01 reference cases (original: `Knowledge/patterns/skepticism-before-acceptance.md`)
 - [sources/global-claude-rules.md](sources/global-claude-rules.md): the personal-layer skepticism protocol
 - [sources/historiography.md](sources/historiography.md): Era II (reframe), Era III (nine vulnerabilities)

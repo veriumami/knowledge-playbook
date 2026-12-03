@@ -49,7 +49,7 @@ Two support structures around the notes:
 - **`repos/<name>/`** holds per-project logbooks (`pulse.md` for current
   state, `attempts.md` for what was tried, `backlog.md`). These are how a
   session that starts cold learns where a project actually stands
-  ([sources/tinytreads-pulse-excerpt.md](sources/tinytreads-pulse-excerpt.md); file layout: [setup/skills/brain/docs/architecture.md](setup/skills/brain/docs/architecture.md)).
+  ([sources/tinytreads-pulse-excerpt.md](sources/tinytreads-pulse-excerpt.md); file layout: [setup/v3/skills/brain/docs/architecture.md](setup/v3/skills/brain/docs/architecture.md)).
 
 ## The brain skill: pull, not push
 
@@ -61,7 +61,7 @@ copying:
    read in full before use. The per-session token budget stays tight
    ([sources/how-this-vault-works.md](sources/how-this-vault-works.md)).
 2. **Scripts have a restricted write surface.** The skill's automation may
-   only write to `inbox/`, the logbooks, telemetry, and the nightly refine reports (the session auto-log additionally writes each project's own `CHANGELOG.md`, and the nightly polish writes `repos/<name>/SESSION_INDEX.md`; [setup/SETUP.md](setup/SETUP.md)). It never writes to
+   only write to `inbox/`, the logbooks, telemetry, and the nightly refine reports (the session auto-log additionally writes each project's own `CHANGELOG.md`, and the nightly polish writes `repos/<name>/SESSION_INDEX.md`; [setup/v3/SETUP.md](setup/v3/SETUP.md)). It never writes to
    the curated domain notes. Curation stays human-triggered ("crystallize
    this"), so the vault can't silt up with machine-generated notes.
 3. **Tracking system, not learning system.** The skill records what
@@ -81,9 +81,15 @@ job that rebuilds a clean `SESSION_INDEX.md`. Entries record only verifiable mat
 never invents outcomes and your own edits stay separate. New projects self-register the
 first time you work in them.
 
-This is the runnable part of the vault: [`setup/`](setup/SETUP.md) installs the kit,
+> **Two installers.** The current kit is in [`setup/`](setup/START-HERE.md): a short wizard
+> saves your answers to a file and a script builds the vault from it. It is deliberately
+> smaller than what this section describes, and it does not include the session logbook,
+> the nightly polish or the agent gate. The rest of this section describes the earlier
+> installer, kept unchanged in [`setup/v3/`](setup/v3/SETUP.md).
+
+The earlier installer is the runnable part of that vault: [`setup/v3/`](setup/v3/SETUP.md) installs the kit,
 wires the hooks, and schedules the nightly polish with one command
-(`bash setup/setup.sh <vault-path>`), reversible via `setup/uninstall.sh`. macOS today;
+(`bash setup/v3/setup.sh <vault-path>`), reversible via `setup/v3/uninstall.sh`. macOS today;
 Linux needs a cron/systemd timer for the polish.
 
 Three more properties are wired in, not hoped for. An **agent gate** (a PreToolUse hook)
@@ -91,13 +97,13 @@ runs on every sub-agent spawn: pipeline work (extraction, verification, fixes,
 calibration, cited-text drafting, citation audits) passes only on the full rails
 (protocol brief, single-segment scope, independent verification), and unrailed
 pipeline spawns are refused. A **source-ingestion pipeline**
-([`setup/INGEST.md`](setup/INGEST.md)): drop a textbook or paper into a research folder
+([`setup/v3/INGEST.md`](setup/v3/INGEST.md)): drop a textbook or paper into a research folder
 and it is purpose-queried, appraised against your source policy, chunked with a
 manifest, extracted one chunk per railed agent, verified by an independent second
 agent, fixed from that agent's findings, and spot-checked in the main thread, so the
 knowledge survives with nothing
 fabricated and nothing lost. And the vault is **personalized by interview, not
-template**: [`setup/ONBOARD.md`](setup/ONBOARD.md) has Claude ask about your field,
+template**: [`setup/v3/ONBOARD.md`](setup/v3/ONBOARD.md) has Claude ask about your field,
 goals, subfolders, source policy (types per purpose, citation floor for foundational
 papers, recency window for current work), tracking, and citation strictness, then write
 your root `CLAUDE.md` and per-research-folder rules from your answers, with the
@@ -107,7 +113,7 @@ Two more defaults ship with every install. A **precision dial** on ingestion: th
 chooses cite-grade, working-grade, or a labeled SKIMMED index per source, the manifest
 records it, and lower levels save tokens by narrowing verification scope (and, at the SKIMMED level, extraction), never by
 weakening rules (cited work is always cite-grade). And a **pushback protocol**
-([`setup/PUSHBACK.md`](setup/PUSHBACK.md)), loaded into every session beside the
+([`setup/v3/PUSHBACK.md`](setup/v3/PUSHBACK.md)), loaded into every session beside the
 no-inference rules: verdicts are hypotheses until checked against raw signals, user
 pushback escalates skepticism instead of defensiveness, and no multi-session chase
 starts without a council windmill-check arguing the case that the path is wrong.

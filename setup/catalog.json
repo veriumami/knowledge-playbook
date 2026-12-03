@@ -1,0 +1,800 @@
+{
+ "_comment": "Role catalog. Pointers, not copies: each entry names a repo, a pinned commit and a folder. Nothing is installable unless its scan verdict and offer status are recorded here. Built 2026-11-30 from the scans in _meta/monthly-review/2026-11-scan/roles/.",
+ "install_rule": "Copy one skill folder at the pinned commit into ~/.claude/skills/, then record it with skills_status.py record <name> --source <repo>:<path> --commit <sha> --scan <verdict>. Never install a whole plugin and never add a bundled connector unless the person asks for that service by name.",
+ "roles": [
+  {
+   "id": "student",
+   "title": "Any student",
+   "offered": [
+    {
+     "name": "learn-by-worked-examples",
+     "source": "this kit",
+     "does": "Step-by-step blocks: full worked example first, then the learner's turn.",
+     "text_only": true,
+     "needs": "sources that have been through ingest.py, where the skill says so"
+    },
+    {
+     "name": "learn-by-questions",
+     "source": "this kit",
+     "does": "Question-led tutor with saved progress (adapted from Jane Street's socratic-tutor, MIT).",
+     "text_only": true,
+     "needs": "sources that have been through ingest.py, where the skill says so"
+    },
+    {
+     "name": "recall-drills",
+     "source": "this kit",
+     "does": "Spaced recall from the exact items in the person's own ingested sources.",
+     "text_only": true,
+     "needs": "sources that have been through ingest.py, where the skill says so"
+    },
+    {
+     "name": "verify-textbook",
+     "source": "this kit",
+     "does": "What 'verified' means for textbook and lecture material; used with the verifier agent.",
+     "text_only": true,
+     "needs": "sources that have been through ingest.py, where the skill says so"
+    }
+   ],
+   "optional_with_caution": [],
+   "not_offered": [],
+   "notes": []
+  },
+  {
+   "id": "law-student",
+   "title": "Law student",
+   "offered": [
+    {
+     "name": "socratic-drill",
+     "source": "anthropics/claude-for-legal:law-student/skills/socratic-drill/SKILL.md",
+     "commit": "4a6c651889c97cc9140580363c73e0eb17379c2b",
+     "does": "Asks hypos, pushes back, never states the rule; on a contradiction quotes the student's own notes back.",
+     "text_only": true,
+     "needs": "Nothing; student's own notes on disk improve it",
+     "fit": "good — matches being drilled by questions; asserts no rules and corrects only from the student's own material (hypos are still model-written)"
+    },
+    {
+     "name": "case-brief",
+     "source": "anthropics/claude-for-legal:law-student/skills/case-brief/SKILL.md",
+     "commit": "4a6c651889c97cc9140580363c73e0eb17379c2b",
+     "does": "Gives a brief template, makes the student fill it, and extracts the court's own words from pasted case text.",
+     "text_only": true,
+     "needs": "Case text pasted or in a file for sourced output. It also looks for a preferences file at ~/.claude/plugins/config/claude-for-legal/law-student/CLAUDE.md (SKILL.md:12); when that is absent it uses its default format",
+     "fit": "good — when case text is pasted it extracts verbatim; avoid name-only mode, which briefs from model memory"
+    }
+   ],
+   "optional_with_caution": [
+    {
+     "name": "outline-builder",
+     "source": "anthropics/claude-for-legal:law-student/skills/outline-builder/SKILL.md",
+     "commit": "4a6c651889c97cc9140580363c73e0eb17379c2b",
+     "does": "Builds an outline skeleton from the syllabus, extracts rules verbatim from pasted notes or casebook text, and marks gaps instead of inventing.",
+     "text_only": true,
+     "needs": "Class notes, casebook excerpts and syllabus as text",
+     "fit": "partial — gap markers and source-extract mode fit, but unmarked 'confident' model rules are allowed (line 57), no page-level source cue, no handwritten-note handling"
+    },
+    {
+     "name": "flashcards",
+     "source": "anthropics/claude-for-legal:law-student/skills/flashcards/SKILL.md",
+     "commit": "4a6c651889c97cc9140580363c73e0eb17379c2b",
+     "does": "Generates cards from an outline or notes with a Source field and drills them with Leitner buckets stored in markdown.",
+     "text_only": true,
+     "needs": "Outline or notes as source; writes deck files under ~/.claude/plugins/config/",
+     "fit": "partial — per-card Source field fits, but from-knowledge cards are tagged only when the model doubts itself"
+    },
+    {
+     "name": "exam-forecast",
+     "source": "anthropics/claude-for-legal:law-student/skills/exam-forecast/SKILL.md",
+     "commit": "4a6c651889c97cc9140580363c73e0eb17379c2b",
+     "does": "Reads past exams from the same professor, counts topic and format patterns, and suggests study-time weighting.",
+     "text_only": true,
+     "needs": "Past exams (PDF or text), ideally 3 or more; syllabus",
+     "fit": "partial — useful for finals and grounded in uploaded exams, but the template injects unsourced multipliers and percentage bands"
+    },
+    {
+     "name": "irac-practice",
+     "source": "anthropics/claude-for-legal:law-student/skills/irac-practice/SKILL.md",
+     "commit": "4a6c651889c97cc9140580363c73e0eb17379c2b",
+     "does": "Grades a practice essay on issue-spotting, rules, application and organisation without rewriting; tracks patterns across sessions.",
+     "text_only": true,
+     "needs": "Student's essay; nothing else",
+     "fit": "partial — structure grading is useful; rule-accuracy grading is against model memory, not a source"
+    },
+    {
+     "name": "cold-call-prep",
+     "source": "anthropics/claude-for-legal:law-student/skills/cold-call-prep/SKILL.md",
+     "commit": "4a6c651889c97cc9140580363c73e0eb17379c2b",
+     "does": "Predicts 6-10 likely professor questions on an assigned case and drills them Socratically.",
+     "text_only": true,
+     "needs": "Case text or casebook pages for reliable questions",
+     "fit": "partial — works, but aimed at in-class cold calls rather than finals"
+    },
+    {
+     "name": "study-plan",
+     "source": "anthropics/claude-for-legal:law-student/skills/study-plan/SKILL.md",
+     "commit": "4a6c651889c97cc9140580363c73e0eb17379c2b",
+     "does": "Builds a phased study schedule in a YAML file and adapts it from logged session results.",
+     "text_only": true,
+     "needs": "Nothing; writes study-plan.yaml under ~/.claude/plugins/config/",
+     "fit": "partial — has a finals option but is bar-centred, and its phase splits and frequency claims are unsourced"
+    },
+    {
+     "name": "legal-writing",
+     "source": "anthropics/claude-for-legal:law-student/skills/legal-writing/SKILL.md",
+     "commit": "4a6c651889c97cc9140580363c73e0eb17379c2b",
+     "does": "Gives structural feedback on a memo, brief or paper and refuses to rewrite it.",
+     "text_only": true,
+     "needs": "Student's draft",
+     "fit": "partial — sound guardrails, but writing feedback is outside the finals workflow and carries honour-code risk on graded work"
+    },
+    {
+     "name": "session",
+     "source": "anthropics/claude-for-legal:law-student/skills/session/SKILL.md",
+     "commit": "4a6c651889c97cc9140580363c73e0eb17379c2b",
+     "does": "Wrapper that runs N questions by calling bar-prep-questions or flashcards and logs the score.",
+     "text_only": true,
+     "needs": "The bar-prep-questions and flashcards skills",
+     "fit": "partial — only the flashcards route helps for finals; the default route is bar questions"
+    },
+    {
+     "name": "cold-start-interview",
+     "source": "anthropics/claude-for-legal:law-student/skills/cold-start-interview/SKILL.md",
+     "commit": "4a6c651889c97cc9140580363c73e0eb17379c2b",
+     "does": "Setup interview covering role, classes, learning style and materials; writes the profile and probes connectors.",
+     "text_only": true,
+     "needs": "Nothing; optional connectors; writes to ~/.claude/plugins/config/",
+     "fit": "partial — required by the other skills, but asks irrelevant company questions, writes a cross-plugin file, and lists materials rather than importing notes"
+    },
+    {
+     "name": "customize",
+     "source": "anthropics/claude-for-legal:law-student/skills/customize/SKILL.md",
+     "commit": "4a6c651889c97cc9140580363c73e0eb17379c2b",
+     "does": "Edits one section of the study profile without re-running setup.",
+     "text_only": true,
+     "needs": "Existing profile",
+     "fit": "partial — housekeeping only; exposes the no-rewrite guardrail as a setting"
+    }
+   ],
+   "not_offered": [
+    {
+     "name": "bar-prep-questions",
+     "source": "anthropics/claude-for-legal:law-student/skills/bar-prep-questions/SKILL.md",
+     "commit": "4a6c651889c97cc9140580363c73e0eb17379c2b",
+     "does": "Generates MBE-style and essay bar questions with answer explanations, jurisdiction-aware.",
+     "text_only": true,
+     "needs": "Nothing; assumes a commercial prep course for cross-checking",
+     "fit": "poor — bar exam rather than finals, and every question and answer rule comes from model memory with no source"
+    }
+   ],
+   "notes": [
+    {
+     "plugin": "anthropics/claude-for-legal:law-student",
+     "commit": "4a6c651889c97cc9140580363c73e0eb17379c2b",
+     "licence": "Apache-2.0",
+     "scan_verdict": "REVIEW",
+     "flags": {
+      "HIGH": 3,
+      "MEDIUM": 12,
+      "LOW": 13,
+      "INFO": 2
+     },
+     "caution": "Install single skills, not the plugin: the plugin bundles four remote connectors (Slack, Google Drive, CourtListener, Descrybe) and a plugin-wide instruction file that lets rules from the model's memory into output with no marker. Use these skills only on pasted or ingested sources; anything a skill tags as from model knowledge, or leaves untagged without a source in front of it, is NOT VERIFIED.",
+     "scan_report": "_meta/monthly-review/2026-11-scan/roles/legal-law-student.md"
+    }
+   ]
+  },
+  {
+   "id": "investor-facing",
+   "title": "Investor-facing work: decks and financial documents",
+   "offered": [
+    {
+     "name": "audit-xls",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/financial-analysis/skills/audit-xls/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Read-and-report audit of a spreadsheet: formula errors, hardcodes, balance-sheet and cash tie-outs, model-type bug list, severity-ranked findings table.",
+     "text_only": true,
+     "needs": "An Excel file. Nothing else.",
+     "fit": "good - report first, fix on request; matches a read-only verifier. Thresholds at :91-98 are rules of thumb, not sourced."
+    },
+    {
+     "name": "clean-data-xls",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/financial-analysis/skills/clean-data-xls/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Finds and fixes messy tabular data (whitespace, casing, numbers stored as text, dates, duplicates), preferring helper-column formulas over overwrites.",
+     "text_only": true,
+     "needs": "An Excel file; openpyxl or the Excel add-in.",
+     "fit": "good - proposes a summary before changing anything and confirms destructive steps; low risk, no figures invented."
+    },
+    {
+     "name": "deck-refresh",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/financial-analysis/skills/deck-refresh/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Swaps old numbers for new across an existing deck, finds format variants, flags derived numbers, and requires approval of the full change list before editing.",
+     "text_only": true,
+     "needs": "A .pptx and an old-to-new value mapping from the user; an ask-user tool (availability NOT VERIFIED).",
+     "fit": "good - approval gate and 'flag, don't silently fix' fit the reader's rules. It does not source the new numbers; that stays with the reader."
+    },
+    {
+     "name": "datapack-builder",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/investment-banking/skills/datapack-builder/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Extracts financials from a CIM or filings into a standard 8-tab Excel workbook with documented adjustments and scenario cases.",
+     "text_only": true,
+     "needs": "Source documents (CIM, filings); a separate xlsx skill; optional web search or data connector.",
+     "fit": "good - the only skill that requires a page reference for every number and formula-based calculations; caveats are that scenario cases and EBITDA add-backs are judgement calls and its QC is author self-review."
+    },
+    {
+     "name": "teaser",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/investment-banking/skills/teaser/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Drafts an anonymous one-page company summary for prospective buyers, with an anonymisation checklist.",
+     "text_only": true,
+     "needs": "Company facts and financials from the user; Word/PDF output tooling. No connectors.",
+     "fit": "good - short, structural, numbers come from the user, includes a client and legal review step; watch the template 'leading / top-3 player' phrasing, which needs a source."
+    },
+    {
+     "name": "sector-overview",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/equity-research/skills/sector-overview/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Sector landscape report: market size, structure, trends, competitor table, valuation context.",
+     "text_only": true,
+     "needs": "Web search; market-size and multiples data (often paid); Word/PowerPoint/Excel for output",
+     "fit": "good - direct match to sector overviews and requires sourcing market size data (line 84); every table still needs verifier checking"
+    },
+    {
+     "name": "thesis-tracker",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/equity-research/skills/thesis-tracker/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Maintains thesis pillars, a dated update log, a scorecard and catalysts for each name.",
+     "text_only": true,
+     "needs": "Nothing (user supplies data points)",
+     "fit": "good - direct match to thesis tracking and mostly user-fed; drop the position-action field and name a storage path"
+    }
+   ],
+   "optional_with_caution": [
+    {
+     "name": "ib-check-deck",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/financial-analysis/skills/ib-check-deck/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "QC of a deck across number consistency, claims versus data, language and formatting, with a severity-ranked report.",
+     "text_only": false,
+     "needs": "A .pptx; Python to run the bundled extract_numbers.py (writes to /tmp).",
+     "fit": "partial - right job and read-only, but the script's 5% tolerance and majority-vote logic mean a clean result proves little, and one style rule misattributes opinion to management. Use the checklist; do not trust the scri"
+    },
+    {
+     "name": "comps-analysis",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/financial-analysis/skills/comps-analysis/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Builds a comparable-company Excel sheet with operating metrics, valuation multiples, quartile statistics and a sources/methodology notes section.",
+     "text_only": true,
+     "needs": "Paid data connector (S&P Kensho, FactSet, Daloopa) or Bloomberg, or filings supplied by the user; Excel. References an example file that is not in the repo.",
+     "fit": "partial - strong on a source comment per input and step-by-step confirmation; weak on allowing commented assumptions as inputs, unsourced example company figures, and no page-level citation for connector data."
+    },
+    {
+     "name": "dcf-model",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/financial-analysis/skills/dcf-model/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Builds a two-sheet DCF in Excel: bear/base/bull scenarios, WACC, terminal value, equity bridge and three sensitivity grids.",
+     "text_only": false,
+     "needs": "Market and filing data (connector, user, or web search); openpyxl; recalc.py and LibreOffice from a separate xlsx skill (not in folder). Bundles validate_dcf.py",
+     "fit": "partial - good checkpoints and comment rule, but many unsourced default ranges, a non-standard-looking WACC weighting and web-sourced inputs. Every assumption needs a trained reviewer."
+    },
+    {
+     "name": "3-statement-model",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/financial-analysis/skills/3-statement-model/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Fills an existing income statement / balance sheet / cash flow template with linked formulas and runs integrity checks.",
+     "text_only": true,
+     "needs": "The user's model template; historical financials (user-supplied or SEC filings); external recalc.py when producing a standalone file.",
+     "fit": "partial - checks and confirm-each-statement flow are useful, but SBC-in-retained-earnings and the uncited NOL 80% rule need qualified review before use."
+    },
+    {
+     "name": "competitive-analysis",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/financial-analysis/skills/competitive-analysis/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Builds a competitive-landscape deck: scoping questions, outline approval, market context, competitor tables, positioning visual, moat and scenario synthesis.",
+     "text_only": true,
+     "needs": "Research sources (filings, sell-side, industry reports, news) not supplied by the skill; PowerPoint; an ask-user tool.",
+     "fit": "partial - requires a citation on every number and outline approval, but the citation format has no page, and it ships example figures and scenario probabilities with no basis."
+    },
+    {
+     "name": "ppt-template-creator",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/financial-analysis/skills/ppt-template-creator/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Turns a user's branded PowerPoint template into a new reusable template skill.",
+     "text_only": false,
+     "needs": "A .pptx/.potx template; python-pptx; skill-creator scripts; the /ppt-template command grants Bash and Write.",
+     "fit": "partial - useful once if the reader has a house template; creates and packages files, no figures involved."
+    },
+    {
+     "name": "pitch-deck",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/investment-banking/skills/pitch-deck/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Fills an existing PowerPoint template from supplied source files, then checks layout in a render-fix loop (4 reference files: formatting, slide mapping, XML patterns, calculation checks).",
+     "text_only": true,
+     "needs": "A .pptx template and source data files from the user; python-pptx; LibreOffice and pdftoppm for rendering.",
+     "fit": "partial - closest to the reader's job and has 'do not fabricate' and 'validate against sources' rules, but its rounding and consensus rules (21.4% -> 20%, outlier-dropped CAGR bands) breach number-to-source matching and "
+    },
+    {
+     "name": "strip-profile",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/investment-banking/skills/strip-profile/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Builds 1-4 dense company-profile slides with a four-box layout, tables and charts, one slide at a time with user approval.",
+     "text_only": true,
+     "needs": "Company filings plus paid market data (Bloomberg/FactSet/CapIQ named, not supplied) or web search; PptxGenJS (Node); LibreOffice and pdftoppm; a separate PPTX s",
+     "fit": "partial - good layout discipline and approval stops, but its top instruction is to maximise figures and 'add more' when sparse with no per-number source rule; usable only with the reader's sourcing rule overriding it."
+    },
+    {
+     "name": "cim-builder",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/investment-banking/skills/cim-builder/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Gives a standard table of contents and drafting rules for a 40-60 page sale memorandum.",
+     "text_only": true,
+     "needs": "Management materials and 3-5 years of financials from the user; Word and Excel output tooling. No connectors.",
+     "fit": "partial - useful outline and vocabulary for a non-banker, but no citation rule, an industry section that invites unsourced market sizes, and an instruction to make the narrative support the asking price."
+    },
+    {
+     "name": "earnings-analysis",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/equity-research/skills/earnings-analysis/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Builds an 8-12 page post-earnings update report (beat/miss, charts, updated estimates, sources section) as DOCX.",
+     "text_only": false,
+     "needs": "Web search, Python with matplotlib/pandas/seaborn, DOCX skill, consensus estimates (paid or free source)",
+     "fit": "partial - strongest citation rules in the folder and matches earnings notes, but much heavier than an investor-update note, mandates rating/price target, and templates name Bloomberg as consensus source"
+    },
+    {
+     "name": "earnings-preview",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/equity-research/skills/earnings-preview/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "One-page pre-earnings setup: consensus table, metrics to watch, bull/base/bear scenarios, catalyst checklist.",
+     "text_only": true,
+     "needs": "Web search for consensus and dates; options data for implied move",
+     "fit": "partial - useful frame, but scenario and whisper numbers are unsourced by design"
+    },
+    {
+     "name": "model-update",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/equity-research/skills/model-update/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Plugs new actuals or guidance into a model, revises forward estimates, recalculates valuation and price target.",
+     "text_only": true,
+     "needs": "An existing Excel model and the new reported figures",
+     "fit": "partial - the estimate-vs-actual table is useful; rating and price target steps are out of scope for investor updates"
+    },
+    {
+     "name": "catalyst-calendar",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/equity-research/skills/catalyst-calendar/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Builds a dated calendar of earnings, corporate, industry and macro events with a weekly preview.",
+     "text_only": true,
+     "needs": "Web search for dates; Excel for output",
+     "fit": "partial - useful for planning updates; dates must be checked against IR pages (skill says so, line 79); positioning columns not relevant"
+    }
+   ],
+   "not_offered": [
+    {
+     "name": "lbo-model",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/financial-analysis/skills/lbo-model/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Fills an LBO template: sources and uses, operating model, debt schedule, returns and sensitivity tables, with sign-off at each section.",
+     "text_only": true,
+     "needs": "A user-provided LBO template (the bundled examples/LBO_Model.xlsx does not exist in the repo); deal assumptions; external recalc.py.",
+     "fit": "poor - private-equity transaction work needing banker judgement, and the default template path is broken."
+    },
+    {
+     "name": "pptx-author",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/financial-analysis/skills/pptx-author/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Tells a headless agent to write and run a python-pptx script and save a deck to ./out/.",
+     "text_only": false,
+     "needs": "python-pptx; a managed-agent (headless) environment.",
+     "fit": "poor - built for unattended managed-agent runs, not interactive work. One useful line: every number traces to the model (:36)."
+    },
+    {
+     "name": "xlsx-author",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/financial-analysis/skills/xlsx-author/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Tells a headless agent to write and run an openpyxl script and save a workbook to ./out/.",
+     "text_only": false,
+     "needs": "openpyxl; a managed-agent (headless) environment.",
+     "fit": "poor - same reason as pptx-author; headless fallback only."
+    },
+    {
+     "name": "skill-creator",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/financial-analysis/skills/skill-creator/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Generic guide plus three scripts for scaffolding, validating and zipping new skills.",
+     "text_only": false,
+     "needs": "Python and PyYAML.",
+     "fit": "poor - not finance-specific; a generic utility with scripts that write and package directories."
+    },
+    {
+     "name": "process-letter",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/investment-banking/skills/process-letter/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Outlines bid-instruction letters and management-meeting invitations for a sale process.",
+     "text_only": true,
+     "needs": "Deal details from the user; Word output tooling; legal review.",
+     "fit": "poor - sell-side adviser correspondence with legal-adjacent terms (exclusivity, binding status, antitrust timing) drafted with no source; outside pitch decks, teasers and financial documents."
+    },
+    {
+     "name": "buyer-list",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/investment-banking/skills/buyer-list/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Builds a tiered list of possible strategic and financial acquirers with contact mapping.",
+     "text_only": true,
+     "needs": "Nothing bundled; in practice a paid deal database (none named) or web search; Excel output tooling.",
+     "fit": "poor - every cell (revenue, fund size, recent deals, named decision makers) is a fact the skill gives no source for; fails the reader's sourcing rule unless a database is attached."
+    },
+    {
+     "name": "merger-model",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/investment-banking/skills/merger-model/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Lays out an accretion/dilution analysis: purchase price, sources and uses, pro forma EPS, sensitivities, breakeven synergies.",
+     "text_only": true,
+     "needs": "Acquirer and target financials and deal terms from the user; Excel output tooling. No connectors.",
+     "fit": "poor - a table skeleton that assumes the user already knows merger maths; no formulas, no input sourcing, unsourced rules of thumb; risky for a non-banker."
+    },
+    {
+     "name": "deal-tracker",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/investment-banking/skills/deal-tracker/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Tracks live deals, milestones and action items in an Excel workbook with a weekly summary.",
+     "text_only": true,
+     "needs": "Nothing beyond user input; Excel output tooling.",
+     "fit": "poor - harmless project tracking, but unrelated to building decks, teasers or financial documents."
+    },
+    {
+     "name": "initiating-coverage",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/equity-research/skills/initiating-coverage/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Five separate tasks producing a 30-50 page initiation report: research doc, Excel model, valuation, 25-35 charts, DOCX.",
+     "text_only": false,
+     "needs": "Web/EDGAR access, pip-installed Python chart libraries, XLSX/DOCX skills, price data, ideally paid comps data",
+     "fit": "poor - sell-side initiation with BUY/HOLD/SELL and price target; large and costly; six reference files not read in full"
+    },
+    {
+     "name": "morning-note",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/equity-research/skills/morning-note/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Drafts a one-page opinionated daily note with overnight developments and trade ideas.",
+     "text_only": true,
+     "needs": "Live news and market data (none bundled)",
+     "fit": "poor - no citation rule, pushes opinion and trade ideas"
+    },
+    {
+     "name": "idea-generation",
+     "source": "anthropics/financial-services:plugins/vertical-plugins/equity-research/skills/idea-generation/SKILL.md",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "does": "Runs quantitative and thematic screens to produce 5-10 long/short ideas with summary tables.",
+     "text_only": true,
+     "needs": "A screening data source (none bundled; realistically paid)",
+     "fit": "poor - stock-picking output with hard-coded thresholds and no data source to cite"
+    }
+   ],
+   "notes": [
+    {
+     "plugin": "anthropics/financial-services:plugins/vertical-plugins/financial-analysis",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "licence": "Apache-2.0",
+     "scan_verdict": "REVIEW",
+     "flags": {
+      "HIGH": 2,
+      "MEDIUM": 16,
+      "LOW": 9,
+      "INFO": 8
+     },
+     "caution": "Install single skills, not the plugin: the plugin bundles 12 remote data connectors, most needing paid subscriptions. Numbers must come from the user's own files; default ranges and tolerances written into the skills are not sources.",
+     "scan_report": "_meta/monthly-review/2026-11-scan/roles/finance-financial-analysis.md"
+    },
+    {
+     "plugin": "anthropics/financial-services:plugins/vertical-plugins/investment-banking",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "licence": "Apache-2.0",
+     "scan_verdict": "TEXT ONLY",
+     "flags": {
+      "INFO": 8,
+      "HIGH": 5,
+      "MEDIUM": 13,
+      "LOW": 12
+     },
+     "caution": "Nothing runs on install, but several skills push density and rounding over sourcing (for example a rule to round a market share of 21.4% to 20%). Offered: only the skills that require a source for each number.",
+     "scan_report": "_meta/monthly-review/2026-11-scan/roles/finance-investment-banking.md"
+    },
+    {
+     "plugin": "anthropics/financial-services:plugins/vertical-plugins/equity-research",
+     "commit": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+     "licence": "Apache-2.0",
+     "scan_verdict": "REVIEW",
+     "flags": {
+      "INFO": 6,
+      "MEDIUM": 8,
+      "LOW": 7
+     },
+     "caution": "No hooks or connectors. Several skills produce ratings, price targets and trade ideas, which are out of scope; offered: the two that are user-fed and require sourcing.",
+     "scan_report": "_meta/monthly-review/2026-11-scan/roles/finance-equity-research.md"
+    }
+   ]
+  },
+  {
+   "id": "assistant-operations",
+   "title": "Executive assistant and operations",
+   "offered": [
+    {
+     "name": "task-management",
+     "source": "anthropics/knowledge-work-plugins:productivity/skills/task-management/SKILL.md",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "does": "Keeps a TASKS.md with Active / Waiting On / Someday / Done sections and rules for adding, completing and extracting tasks.",
+     "text_only": true,
+     "needs": "Nothing. It also copies the optional dashboard.html into the working folder on first use (:22-24).",
+     "fit": "Good - plain markdown, asks before adding extracted tasks (:91). Remove the dashboard copy step and the 'clear old items' rule (:82)."
+    },
+    {
+     "name": "status-report",
+     "source": "anthropics/knowledge-work-plugins:operations/skills/status-report/SKILL.md",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "does": "Template for a leadership status report: summary, RAG status, KPI table, risks, decisions needed, next priorities.",
+     "text_only": true,
+     "needs": "Nothing. Optional: project tracker, chat, calendar connectors.",
+     "fit": "good - direct match for status reports; add a source column to the KPI table and keep connector pulls off or verified."
+    },
+    {
+     "name": "process-doc",
+     "source": "anthropics/knowledge-work-plugins:operations/skills/process-doc/SKILL.md",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "does": "Template for an SOP: purpose, scope, RACI, flow, detailed steps, exceptions, metrics.",
+     "text_only": true,
+     "needs": "Nothing. Optional: knowledge base, project tracker.",
+     "fit": "good - direct match for process documents; remove or gate the publish-to-wiki line."
+    },
+    {
+     "name": "runbook",
+     "source": "anthropics/knowledge-work-plugins:operations/skills/runbook/SKILL.md",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "does": "Template for a step-by-step runbook with prerequisites, expected results, failure actions, verification, rollback and escalation.",
+     "text_only": true,
+     "needs": "Nothing. Optional: knowledge base, ITSM.",
+     "fit": "good - direct match for runbooks; watch for invented commands and contacts, gate the publish line."
+    }
+   ],
+   "optional_with_caution": [
+    {
+     "name": "memory-management",
+     "source": "anthropics/knowledge-work-plugins:productivity/skills/memory-management/SKILL.md",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "does": "Two-tier memory: a short CLAUDE.md hot cache plus memory/ glossary, people, project and company files, used to decode shorthand before acting.",
+     "text_only": true,
+     "needs": "Nothing.",
+     "fit": "Partial - matches 'memory of ongoing work', but writes to CLAUDE.md (:75), has no source or date fields, and is designed to restate remembered figures unchecked (:18-19, :226). Usable after relocating the file and adding"
+    },
+    {
+     "name": "start",
+     "source": "anthropics/knowledge-work-plugins:productivity/skills/start/SKILL.md",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "does": "First-run setup: creates TASKS.md, copies the dashboard, interviews the user about shorthand in their task list, optionally scans chat/email/docs/calendar, then writes memory files.",
+     "text_only": false,
+     "needs": "Nothing for the basic interview path. Bundled dashboard.html (HTML/JS) for the board view; chat, email, calendar and document connectors for the optional compre",
+     "fit": "Partial - the interactive decode of an existing task list (:61-81) is useful and safe; the comprehensive scan and CLAUDE.md creation conflict with the reader's source-matching and existing instruction file."
+    },
+    {
+     "name": "update",
+     "source": "anthropics/knowledge-work-plugins:productivity/skills/update/SKILL.md",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "does": "Routine sync: pulls assigned tasks from a tracker or GitHub Issues, triages stale and overdue tasks, finds terms memory cannot decode, and with --comprehensive scans activity for missed to-dos and new",
+     "text_only": false,
+     "needs": "Nothing for stale-task triage and memory-gap checks. Project-tracker connector or gh CLI for sync; chat, email, calendar and document connectors for --comprehen",
+     "fit": "Good for default mode as a daily update routine - confirmation-gated (:164) and quotes the originating message for suggested tasks (:125-127). Partial for --comprehensive: reported mention counts (:148-154) are not tied "
+    },
+    {
+     "name": "change-request",
+     "source": "anthropics/knowledge-work-plugins:operations/skills/change-request/SKILL.md",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "does": "Template for a change request: impact analysis, risk table, implementation, communication and rollback plans, approvals.",
+     "text_only": true,
+     "needs": "Nothing. Optional: ITSM, project tracker, chat.",
+     "fit": "partial - useful only if the reader files change records; has the most write-to-outside-system lines."
+    },
+    {
+     "name": "risk-assessment",
+     "source": "anthropics/knowledge-work-plugins:operations/skills/risk-assessment/SKILL.md",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "does": "3x3 likelihood/impact matrix, risk categories and a risk-register format.",
+     "text_only": true,
+     "needs": "Nothing.",
+     "fit": "partial - small harmless reference that status-report points to; ratings are judgement, not sourced."
+    },
+    {
+     "name": "process-optimization",
+     "source": "anthropics/knowledge-work-plugins:operations/skills/process-optimization/SKILL.md",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "does": "Four-step checklist for improving a process: map current state, find waste, design future state, measure impact.",
+     "text_only": true,
+     "needs": "Nothing.",
+     "fit": "partial - adjacent to process docs; 'estimated impact' figures would be unsourced."
+    },
+    {
+     "name": "capacity-plan",
+     "source": "anthropics/knowledge-work-plugins:operations/skills/capacity-plan/SKILL.md",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "does": "Template for team capacity and utilisation analysis with demand, gaps and scenarios.",
+     "text_only": true,
+     "needs": "Team and workload data from the user (upload or description). Optional: project tracker, calendar.",
+     "fit": "partial - not the reader's core task; hard-coded utilisation benchmarks have no source."
+    }
+   ],
+   "not_offered": [
+    {
+     "name": "vendor-review",
+     "source": "anthropics/knowledge-work-plugins:operations/skills/vendor-review/SKILL.md",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "does": "Template for vendor evaluation: total cost table, risk table, proceed/negotiate/pass recommendation, negotiation points.",
+     "text_only": true,
+     "needs": "Vendor proposal or contract documents from the user. Optional: knowledge base, procurement connector (none bundled).",
+     "fit": "poor - financial totals and a contract recommendation with no sourcing rule; outside the stated use."
+    },
+    {
+     "name": "compliance-tracking",
+     "source": "anthropics/knowledge-work-plugins:operations/skills/compliance-tracking/SKILL.md",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "does": "One-line summaries of five frameworks (SOC 2, ISO 27001, GDPR, HIPAA, PCI DSS) and four tracking components.",
+     "text_only": true,
+     "needs": "Nothing in the file; real use would need the actual framework texts.",
+     "fit": "poor - uncited legal/audit summaries leading to gap-analysis conclusions; too thin and wrong shape for a source-matched setup."
+    }
+   ],
+   "notes": [
+    {
+     "plugin": "anthropics/knowledge-work-plugins:productivity",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "licence": "Apache-2.0",
+     "scan_verdict": "REVIEW",
+     "flags": {
+      "MEDIUM": 8,
+      "LOW": 9,
+      "INFO": 4
+     },
+     "caution": "The plugin bundles seven project-tracker and chat connectors, and its memory skill writes into CLAUDE.md, which conflicts with this kit's own memory rules. Offered: task list only.",
+     "scan_report": "_meta/monthly-review/2026-11-scan/roles/work-productivity.md"
+    },
+    {
+     "plugin": "anthropics/knowledge-work-plugins:operations",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "licence": "Apache-2.0",
+     "scan_verdict": "REVIEW",
+     "flags": {
+      "MEDIUM": 11,
+      "LOW": 12,
+      "INFO": 1
+     },
+     "caution": "The plugin bundles six connectors; some skills have a publish-to-wiki step. Offered skills work from what the user supplies.",
+     "scan_report": "_meta/monthly-review/2026-11-scan/roles/work-operations.md"
+    }
+   ]
+  },
+  {
+   "id": "research-data",
+   "title": "Research and data analysis",
+   "offered": [
+    {
+     "name": "explore-data",
+     "source": "anthropics/knowledge-work-plugins:data/skills/explore-data/SKILL.md",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "does": "Profiles a table or file: nulls, cardinality, distributions, quality flags, suggested follow-up analyses.",
+     "text_only": true,
+     "needs": "Nothing; a CSV, Excel, Parquet or JSON file is enough.",
+     "fit": "good - directly useful first pass on a coursework or research dataset; its thresholds are heuristics and not citable"
+    },
+    {
+     "name": "create-viz",
+     "source": "anthropics/knowledge-work-plugins:data/skills/create-viz/SKILL.md",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "does": "Writes Python chart code (matplotlib, seaborn, plotly), picks a chart type and saves a PNG.",
+     "text_only": true,
+     "needs": "Local Python with pandas, matplotlib, seaborn; plotly optional.",
+     "fit": "good - sound chart-type and accuracy rules for paper figures; override the insight-in-title rule for academic captions"
+    },
+    {
+     "name": "validate-data",
+     "source": "anthropics/knowledge-work-plugins:data/skills/validate-data/SKILL.md",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "does": "QA checklist for an analysis (methodology, calculations, pitfalls, charts) ending in a 3-level share verdict.",
+     "text_only": true,
+     "needs": "Nothing.",
+     "fit": "good - strong checklist (join explosion, average of averages, incomplete periods, survivorship bias) as a pre-check; must not replace the independent verifier"
+    },
+    {
+     "name": "data-visualization",
+     "source": "anthropics/knowledge-work-plugins:data/skills/data-visualization/SKILL.md",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "does": "Background reference: chart selection, matplotlib/seaborn/plotly code patterns, design and accessibility rules.",
+     "text_only": true,
+     "needs": "Python plotting libraries to run the examples.",
+     "fit": "good - conventional, sound guidance for paper figures (bars start at zero, show uncertainty, colourblind-safe palettes)"
+    }
+   ],
+   "optional_with_caution": [
+    {
+     "name": "analyze",
+     "source": "anthropics/knowledge-work-plugins:data/skills/analyze/SKILL.md",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "does": "Routes a data question through gather, analyze, self-check and present, scaled from quick lookup to formal report.",
+     "text_only": true,
+     "needs": "Nothing; works on pasted data or CSV/Excel. Warehouse connector optional.",
+     "fit": "partial - sensible workflow but business-stakeholder framing and its validation is self-checking, not independent"
+    },
+    {
+     "name": "write-query",
+     "source": "anthropics/knowledge-work-plugins:data/skills/write-query/SKILL.md",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "does": "Turns a plain-language request into dialect-specific SQL with explanation and performance notes.",
+     "text_only": true,
+     "needs": "Nothing; warehouse connector optional.",
+     "fit": "partial - only useful if the course or project uses SQL (DuckDB and SQLite are listed)"
+    },
+    {
+     "name": "sql-queries",
+     "source": "anthropics/knowledge-work-plugins:data/skills/sql-queries/SKILL.md",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "does": "Background reference: SQL syntax by dialect, window functions, CTEs, cohort, funnel and dedup patterns.",
+     "text_only": true,
+     "needs": "Nothing.",
+     "fit": "partial - reference only; relevant only if SQL is used"
+    },
+    {
+     "name": "statistical-analysis",
+     "source": "anthropics/knowledge-work-plugins:data/skills/statistical-analysis/SKILL.md",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "does": "Background reference: descriptive statistics, trends, outlier detection, hypothesis-test selection, cautions about claims.",
+     "text_only": true,
+     "needs": "Nothing.",
+     "fit": "partial - useful cautions but introductory, business-framed, loosely worded on p-values, and no regression or econometrics"
+    }
+   ],
+   "not_offered": [
+    {
+     "name": "build-dashboard",
+     "source": "anthropics/knowledge-work-plugins:data/skills/build-dashboard/SKILL.md",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "does": "Builds a single-file interactive HTML dashboard with Chart.js, filters and tables.",
+     "text_only": true,
+     "needs": "Browser and internet access for two jsDelivr CDN scripts.",
+     "fit": "poor - business KPI dashboards are not a coursework or paper deliverable, and it invents sample data when none is given"
+    },
+    {
+     "name": "data-context-extractor",
+     "source": "anthropics/knowledge-work-plugins:data/skills/data-context-extractor/SKILL.md",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "does": "Interviews an analyst and generates a company-specific data skill with reference files, then zips it.",
+     "text_only": false,
+     "needs": "A data-warehouse connector for schema discovery; Python to run scripts/package_data_skill.py.",
+     "fit": "poor - built for a company warehouse and shared tribal knowledge; no use for coursework"
+    }
+   ],
+   "notes": [
+    {
+     "plugin": "anthropics/knowledge-work-plugins:data",
+     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+     "licence": "Apache-2.0",
+     "scan_verdict": "REVIEW",
+     "flags": {
+      "MEDIUM": 3,
+      "LOW": 17,
+      "INFO": 1
+     },
+     "caution": "Mostly instructions. Charts need local Python with pandas and matplotlib. The dashboard skill invents sample data and is not offered.",
+     "scan_report": "_meta/monthly-review/2026-11-scan/roles/work-data.md"
+    }
+   ]
+  },
+  {
+   "id": "ai-robotics",
+   "title": "AI and robotics",
+   "offered": [],
+   "optional_with_caution": [],
+   "not_offered": [],
+   "notes": [
+    {
+     "finding": "No collection passes the reputation bar (the most-starred robotics skill found had 253 stars on 2026-11-29). The kit offers ingestion, the learning skills and source_check.py for papers, and nothing role-specific."
+    }
+   ]
+  }
+ ]
+}

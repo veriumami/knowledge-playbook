@@ -1,0 +1,47 @@
+{
+ "for": "A research paper or working paper",
+ "types": [
+  {
+   "type": "bibliographic",
+   "kind": "quote",
+   "rule": "On the first page only: the title, each author name, the journal or series line, the date, each verbatim as its own item. context = 'title', 'author', 'journal', 'date'."
+  },
+  {
+   "type": "data",
+   "kind": "number",
+   "rule": "Every number in running text, captions and footnotes (sample sizes, years of coverage, shares, estimates, standard errors, p-values, dollar amounts). Value exactly as printed with its unit or symbol. context = 3 to 8 CONSECUTIVE words copied exactly from the page, taken from immediately before or after the number in the same sentence (a script matches these words against the page text; a paraphrase or a description in your own words will fail and the item will be thrown back). Skip page numbers, running headers and years inside reference-list entries."
+  },
+  {
+   "type": "table",
+   "kind": "table_cell",
+   "rule": "Every cell of every table, all rows, including standard errors in parentheses and stars. row = row label as printed, col = column header as printed, context = table number."
+  },
+  {
+   "type": "equation",
+   "kind": "equation",
+   "rule": "Every displayed equation. Value = LaTeX. context = its printed number, else the 3 to 6 words before it."
+  },
+  {
+   "type": "claim",
+   "kind": "quote",
+   "rule": "Every sentence in which the authors state a finding, an identifying assumption or a limitation in their own voice ('we find', 'we show', 'we estimate', 'we assume', 'our results', 'a limitation', 'we cannot'). Value = the sentence verbatim, at most 400 characters. context = 'finding', 'assumption' or 'limitation'."
+  },
+  {
+   "type": "citation",
+   "kind": "name",
+   "rule": "Every in-text citation of another work, exactly as printed (e.g. 'Handbury (2021)', 'Bitler and Haider 2011'). Not the reference list."
+  },
+  {
+   "type": "annotation",
+   "kind": "annotation",
+   "rule": "Anything added to the page by hand or after printing: margin notes, underlined or highlighted passages, corrections, a grader's marks, stamps. Value = the handwritten words exactly, or for an underline or highlight the printed words it marks. context = who or what it is, in a few words from what is visible ('margin note beside paragraph 2', 'grader, red ink', 'highlight'). Never merge an annotation into the printed text, and never list printed text as an annotation."
+  }
+ ],
+ "name": "paper",
+ "note": "List EVERY instance of each type on the pages you are given, top to bottom. Do not choose the important ones: completeness is the point, selection happens later.",
+ "read_twice": [
+  "annotation",
+  "equation",
+  "table_cell"
+ ]
+}

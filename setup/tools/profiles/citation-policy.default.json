@@ -1,0 +1,14 @@
+{
+ "_comment": "Read by the scripts, not interpreted by Claude. Copy into a project folder and edit to override.",
+ "citation_style": "author-year with page, e.g. (Allcott et al. 2019, p. 1800)",
+ "precision": "cite-grade",
+ "quote_max_chars": 400,
+ "chunk_pages": 4,
+ "foundational": {
+  "rule": "openalex_top_10_percent",
+  "recent_years": 2,
+  "legal": "authority_tier"
+ },
+ "recency_window_years": 10,
+ "capture_types": "all"
+}

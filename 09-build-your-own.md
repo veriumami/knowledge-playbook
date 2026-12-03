@@ -106,15 +106,18 @@ reaches the page.
 
 ## Skip the setup: run the vault installer
 
-You do not have to wire any of this by hand. [`setup/`](setup/SETUP.md) is a runnable
-installer: `bash setup/setup.sh <vault-path>`, then paste [`setup/ONBOARD.md`](setup/ONBOARD.md)
-into Claude and it interviews you into a personalized vault (your field, your folders,
-your citation strictness) instead of a generic template. The install brings the kit
-(brain, the agent gate via agent-watchdog, council-simulation, optionally
-debugging-council), [per-session auto-logging](01-knowledge-system.md), and the nightly
-polish. `setup/uninstall.sh` removes the hooks and the nightly job; it leaves the skill files and vault content in place. That gives you a self-logging,
-self-enforcing vault out of the box; the day-by-day patterns above are what to do
-*inside* it.
+You do not have to wire any of this by hand. Open [`setup/wizard.html`](setup/wizard.html)
+in a browser and answer six short questions (what kind of work, what you are working on,
+what you read from, how you learn, which optional skills). It saves one file,
+`vault-profile.json`. Then `python3 setup/setup.py build <folder> --profile vault-profile.json`
+builds the vault from that file: the same answers always give the same folders.
+[`setup/START-HERE.md`](setup/START-HERE.md) lists the steps and what each piece is for;
+[`setup/PREREQUISITES.md`](setup/PREREQUISITES.md) lists what must be installed and why.
+Optional skills are never installed unless you tick them, and `setup.py inventory` shows
+what Claude already loads on your machine so you can switch off what you do not use.
+
+The earlier installer (an interview pasted into Claude, with the session logbook, the
+agent gate and the nightly polish) is kept in [`setup/v3/`](setup/v3/SETUP.md).
 
 ## Source
 

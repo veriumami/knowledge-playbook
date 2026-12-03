@@ -219,7 +219,7 @@ verify, fix, on segments small enough to finish.
 - [sources/agent-spawn-brief-template.md](sources/agent-spawn-brief-template.md): the 7 sections, stall economics, 2026-04-30 validation (original: `Knowledge/agents/agent-spawn-brief-template.md`)
 - [sources/research-project-CLAUDE.md](sources/research-project-CLAUDE.md): the original NO AGENTS rule the paper was built under
 - [sources/ec-intermediate-README.md](sources/ec-intermediate-README.md): the create, verify, fix pipeline and its verification status (original: `Knowledge/Chinese/ec-intermediate/README.md`)
-- [setup/INGEST.md](setup/INGEST.md) and [setup/no-inference.md](setup/no-inference.md): the current rails. [setup/KIT.md](setup/KIT.md): policy history and the strict-mode switch
+- [setup/v3/INGEST.md](setup/v3/INGEST.md) and [setup/v3/no-inference.md](setup/v3/no-inference.md): the current rails. [setup/v3/KIT.md](setup/v3/KIT.md): policy history and the strict-mode switch
 - [sources/skepticism-before-acceptance.md](sources/skepticism-before-acceptance.md): reference cases incl. Dick's IP-ban and VPS-paused (original: `Knowledge/patterns/skepticism-before-acceptance.md`)
 - [sources/tinytreads-pulse-excerpt.md](sources/tinytreads-pulse-excerpt.md): the stale-chip-registry "skepticism win" and the awaiting-empirical-confirmation discipline, contemporaneous
 - [sources/global-claude-rules.md](sources/global-claude-rules.md): tests-necessary-not-sufficient, N-consecutive-confirmations
@@ -227,4 +227,4 @@ verify, fix, on segments small enough to finish.
 - [sources/verify-textbook-SKILL.md](sources/verify-textbook-SKILL.md): the textbook profile and the new-source recipe (original: `~/.claude/skills/verify-textbook/SKILL.md`)
 - [sources/extract.py](sources/extract.py): the extraction script and its page check (original: `Knowledge/_meta/tools/extract.py`)
 - [sources/create-verify-fix-workflow.js](sources/create-verify-fix-workflow.js): the saved workflow (original: `Knowledge/.claude/workflows/create-verify-fix.js`)
-- Watchdog: [setup/skills/agent-watchdog/SKILL.md](setup/skills/agent-watchdog/SKILL.md) (quoted verbatim; original: `~/.claude/skills/agent-watchdog/SKILL.md`)
+- Watchdog: [setup/v3/skills/agent-watchdog/SKILL.md](setup/v3/skills/agent-watchdog/SKILL.md) (quoted verbatim; original: `~/.claude/skills/agent-watchdog/SKILL.md`)
