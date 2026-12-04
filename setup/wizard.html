@@ -152,8 +152,7 @@ function review() {
   $("#tree").textContent = L.join("\n");
   $("#cost").textContent = `Read at the start of every session: the map (about 1,500 tokens) plus one line for each of ${sk.length + 2} skills and agents. Everything else loads only when it is used.`;
   const need = new Set(); p.sources.forEach(s => (SOURCES.find(x => x[0] === s)[3] || "").split(", ").filter(Boolean).forEach(n => need.add(n)));
-  const kit = new Set(Object.values(LSKILL)); if (p.skills.some(s => !kit.has(s) && s !== "verify-textbook")) need.add("gh");
-  const T = {poppler: ["reads PDFs and makes page images", "brew install poppler"], tesseract: ["finds headings on scanned pages", "brew install tesseract"], pandoc: ["reads Word files", "brew install pandoc"], gh: ["fetches the optional skills you ticked", "brew install gh, then gh auth login"]};
+  const T = {poppler: ["reads PDFs and makes page images", "brew install poppler"], tesseract: ["finds headings on scanned pages", "brew install tesseract"], pandoc: ["reads Word files", "brew install pandoc"]};
   $("#prereq").innerHTML = "<tr><th>Program</th><th>Why</th><th>Get it (macOS)</th></tr><tr><td>python3, Claude Code</td><td>run the scripts; the assistant itself</td><td>see PREREQUISITES.md</td></tr>" + [...need].map(n => `<tr><td>${n}</td><td>${T[n][0]}</td><td><code>${T[n][1]}</code></td></tr>`).join("");
   const f = "~/Downloads/vault-profile.json";
   $("#cmd").textContent = `python3 setup.py check --profile ${f}\npython3 setup.py build ~/Documents/MyVault --profile ${f} --dry-run\npython3 setup.py build ~/Documents/MyVault --profile ${f}`;

@@ -4,12 +4,12 @@
     install_skill.py <skill name> --to <skills dir> [--catalog catalog.json] [--dry-run]
 
 Reads the entry from the catalog (repo, path, commit), lists that one folder at that commit with
-`gh api`, and writes its files. Refuses: a skill not in the catalog's "offered" or
+one read of the public GitHub API (no account needed), checks each file against its recorded hash, and writes the files. Refuses: a skill not in the catalog's "offered" or
 "optional_with_caution" lists, an entry without a commit, an existing destination, any file outside
 the skill's own folder, and any single file over 400 KB. Kit skills ("this kit") are copied from
 the kit folder. It records nothing: run skills_status.py record afterwards (the caller does).
 """
-import base64, json, os, shutil, subprocess, sys
+import base64, hashlib, json, os, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 def find(cat, name):
@@ -20,8 +20,16 @@ def find(cat, name):
     return None, None, None
 
 def gh(path):
+    """One GitHub API read. The repos are public, so no account is needed; the `gh` program is used only
+    if the anonymous read is refused (GitHub allows about 60 an hour per network address)."""
+    import urllib.request
+    try:
+        req = urllib.request.Request("https://api.github.com/" + path, headers={"Accept": "application/vnd.github+json", "User-Agent": "vault-kit-install-skill"})
+        return json.loads(urllib.request.urlopen(req, timeout=30).read())
+    except Exception as e:
+        if not shutil.which("gh"): sys.exit("could not read %s from GitHub (%s). Try again in an hour, or install the `gh` program and run `gh auth login`." % (path, str(e)[:120]))
     r = subprocess.run(["gh", "api", path], capture_output=True, text=True)
-    if r.returncode: sys.exit("gh api failed for %s: %s" % (path, r.stderr.strip()[:200]))
+    if r.returncode: sys.exit("GitHub read failed for %s: %s" % (path, r.stderr.strip()[:200]))
     return json.loads(r.stdout)
 
 def main():
@@ -53,7 +61,9 @@ def main():
         if dry: continue
         blob = gh("repos/%s/git/blobs/%s" % (repo, t["sha"]))
         p = os.path.join(dest, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
-        open(p, "wb").write(base64.b64decode(blob["content"]))
+        data = base64.b64decode(blob["content"])
+        if hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest() != t["sha"]: sys.exit("refusing: %s does not match its recorded hash" % t["path"])
+        open(p, "wb").write(data)
     print(json.dumps({"name": name, "source": s["source"], "commit": s["commit"], "files": sorted(out), "role": role, "status": status}))
 
 if __name__ == "__main__":

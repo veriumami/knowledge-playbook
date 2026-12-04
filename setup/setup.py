@@ -21,7 +21,7 @@ TOOLS = [("python3", "runs every script in the kit", None, "already here if you 
          ("pdftoppm", "turns PDF pages into images for the two reads (part of poppler)", ["pdf", "scan", "handwriting"], "brew install poppler"),
          ("tesseract", "finds headings on scanned pages; scans still get two reads by Claude", ["scan", "handwriting"], "brew install tesseract"),
          ("pandoc", "reads Word and similar files", ["office"], "brew install pandoc"),
-         ("gh", "fetches a catalog skill at its pinned commit; only needed if you ticked one that is not part of this kit", "skills", "brew install gh, then: gh auth login"),
+         ("gh", "optional: only used if GitHub refuses an anonymous read while fetching a catalog skill", None, "brew install gh, then: gh auth login"),
          ("git", "optional: version history for your vault", None, "xcode-select --install"),
          ("claude", "Claude Code itself", None, "https://code.claude.com/docs/en/setup")]
 
@@ -65,18 +65,14 @@ def load_profile(a):
     if E: sys.exit("The profile needs fixing before anything is built:\n" + "\n".join("  - " + e for e in E) + "\nOpen wizard.html again, or edit the file.")
     return p
 
-def needs_gh(p):
-    kit = set(os.listdir(os.path.join(HERE, "skills")))
-    return any(s not in kit for s in (p or {}).get("skills") or [])
-
 def cmd_check(a):
     p = load_profile(a); missing = []
-    print("%-10s %-8s %s" % ("program", "status", "what it is for"))
+    print("%-10s %-10s %s" % ("program", "status", "what it is for"))
     for name, what, need, how in TOOLS:
         have = bool(shutil.which(name))
-        wanted = need is None and name in ("python3", "claude") or (p is None and need is not None) or (need == "skills" and needs_gh(p)) or (isinstance(need, list) and p and set(need) & set(p.get("sources") or []))
+        wanted = need is None and name in ("python3", "claude") or (p is None and need is not None) or (isinstance(need, list) and p and set(need) & set(p.get("sources") or []))
         tag = "ok" if have else ("MISSING" if wanted else "not needed" if p else "missing")
-        print("%-10s %-8s %s%s" % (name, tag, what, "" if have else "\n%20s get it with: %s" % ("", how)))
+        print("%-10s %-10s %s%s" % (name, tag, what, "" if have or tag == "not needed" else "\n%22s get it with: %s" % ("", how)))
         if tag == "MISSING": missing.append(name)
     print("\n" + ("Missing for your answers: %s. See PREREQUISITES.md for what still works without each." % ", ".join(missing) if missing else "Everything your answers need is installed." if p else "Pass --profile to see only what your answers need."))
     return 1 if missing else 0
@@ -129,10 +125,12 @@ def cmd_build(a):
     if not a or a[0].startswith("--"): sys.exit(__doc__)
     dest = os.path.abspath(os.path.expanduser(a[0])); p = load_profile(a)
     if p is None: sys.exit("build needs --profile vault-profile.json (the file wizard.html downloads)")
-    if needs_gh(p) and not shutil.which("gh"): sys.exit("You ticked a catalog skill, which is fetched with the GitHub command-line program `gh`, and it is not installed.\nInstall it (brew install gh, then gh auth login) or untick the skill in the wizard.")
+    existed = os.path.exists(dest)
     cmd = [sys.executable, os.path.join(HERE, "build_vault.py"), dest, "--profile", a[a.index("--profile") + 1]] + (["--dry-run"] if "--dry-run" in a else [])
     r = subprocess.run(cmd, capture_output=True, text=True)
-    if r.returncode: sys.exit((r.stderr or r.stdout).strip())
+    if r.returncode:
+        if not existed and os.path.isdir(dest): shutil.rmtree(dest)   # never leave a half-built vault behind
+        sys.exit((r.stderr or r.stdout).strip() + ("" if existed else "\nNothing was left behind: %s was removed. Fix the problem above and run the same command again." % dest))
     print(r.stdout.strip())
     if "--dry-run" in a: return 0
     print("\nWhat each piece is for:")
